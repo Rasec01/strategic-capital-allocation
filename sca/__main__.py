@@ -3,6 +3,7 @@
   download   fetch P&G filings from SEC EDGAR into data/raw (needs SEC_USER_AGENT)
   build      parse them into data/processed and write a run manifest
   show       print the budget-vs-actual table
+  plan       base-case FY2027–FY2031 plan: CSV + Excel model with live formulas
 """
 from __future__ import annotations
 
@@ -77,6 +78,27 @@ def build() -> dict:
     return manifest
 
 
+def plan() -> None:
+    """Base-case plan: Python projection + Excel model with live formulas (recalculated so values show everywhere)."""
+    import shutil
+
+    from .model.calibrate import base_case
+    from .model.excel import write_workbook
+    from .model.plan import project
+    from .model.recalc import recalculate, soffice
+
+    a = base_case()
+    df = project(a)
+    df.to_csv(PROCESSED_DIR / "plan_base.csv", index=False)
+    xlsx = write_workbook(a, PROCESSED_DIR / "plan_base.xlsx")
+    if soffice():
+        shutil.copy(recalculate(xlsx), xlsx)  # keeps the formulas, adds cached values for viewers
+    g = df[df["scope"] == "Group"].pivot(index="item", columns="fy", values="value")
+    pd.set_option("display.width", 200)
+    print(g.loc[["sales", "sales_growth", "ebt", "eps", "fcf", "fcf_productivity", "capex_pct_sales", "net_debt", "net_debt_to_ebitda"]].round(2).to_string())
+    print(f"\nworkbook: {xlsx}")
+
+
 def show() -> None:
     pd.set_option("display.width", 200)
     b = pd.read_csv(PROCESSED_DIR / "budget_vs_actual.csv")
@@ -92,9 +114,9 @@ def _git() -> str | None:
 
 def main(argv=None) -> None:
     ap = argparse.ArgumentParser(prog="sca")
-    ap.add_argument("cmd", choices=["download", "build", "show"])
+    ap.add_argument("cmd", choices=["download", "build", "show", "plan"])
     a = ap.parse_args(argv)
-    {"download": download, "build": build, "show": show}[a.cmd]()
+    {"download": download, "build": build, "show": show, "plan": plan}[a.cmd]()
 
 
 if __name__ == "__main__":
