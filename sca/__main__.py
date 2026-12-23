@@ -6,6 +6,7 @@
   plan       base-case FY2027–FY2031 plan: CSV + Excel model with live formulas
   perform    budget vs actual in dollars, price-volume-mix and margin bridges, FY2027 tracking, charts
   allocate   evaluate hypothetical projects (NPV, IRR, ROIC, EVA) and choose the portfolio with a MILP
+  risk       Monte Carlo on the plan, stress cases, liquidity, refinancing and financing mix
 """
 from __future__ import annotations
 
@@ -183,6 +184,71 @@ def allocate() -> None:
     print(f"\nworkbook: {xlsx}")
 
 
+def risk() -> None:
+    """Step 5: risk and treasury. Needs `perform` (quarterly segments) and `allocate` (project spending) to have run."""
+    import numpy as np
+
+    from .capital.inputs import LEVERAGE_CEILING, SPEND_YEARS, load
+    from .capital.optimise import describe
+    from .model.calibrate import base_case
+    from .model.plan import YEARS
+    from .performance.charts import leverage_fan
+    from .risk import simulate as si, stress as st, treasury as tr
+
+    read = lambda n: pd.read_csv(PROCESSED_DIR / n)
+    a = base_case()
+    projects, ctx, budget, w = load()
+    new_rate = w.risk_free + w.credit_spread
+    best = dict(x.split(":") for x in read("cap_portfolios.csv").iloc[0]["starts"].split())
+    chosen = describe(projects, {k: int(v) for k, v in best.items()}, np.zeros(len(projects)), ctx.wacc)
+    spend = np.cumsum([chosen.capex[y] + chosen.acquisitions[y] - budget.pool_plan[y] for y in SPEND_YEARS])
+    extra = np.append(spend, spend[-1])[: len(YEARS)]  # cumulative borrowing beyond the plan
+    refi = tr.refinancing(new_rate)
+    kw = {"extra_interest": refi["extra_interest"].to_numpy(), "debt_rate": new_rate}
+
+    model = si.fit(read("sales_drivers.csv"), read("perf_quarterly_segments.csv"), read("segment_panel.csv"))
+    shocks = si.draw(model)
+    cut = np.diff(np.append(0, np.maximum(extra, 0)))
+    lower = [b - max(c, 0) for b, c in zip(a.buybacks, cut)]
+    runs = {"plan": si.run(a, shocks, **kw), "portfolio, funded with debt": si.run(a, shocks, extra_debt=extra, **kw),
+            "portfolio, funded by lower buybacks": si.run(a, shocks, extra_debt=extra, buybacks=lower, **kw)}
+    prob = []
+    for name, r in runs.items():
+        for t, y in enumerate(YEARS):
+            prob.append({"run": name, "fy": y, "leverage_above_1.25x": (r["leverage"][:, t] > 1.25).mean(), "leverage_above_1.5x": (r["leverage"][:, t] > 1.5).mean(),
+                         "fcf_below_dividends": (r["fcf"][:, t] < r["dividends"][:, t]).mean(), "median_eps": np.median(r["eps"][:, t])})
+    prob = pd.DataFrame(prob)
+    dist = pd.concat([si.summary(r).assign(run=n) for n, r in runs.items()], ignore_index=True)
+    scen = st.cases(a, read("sales_drivers.csv"), read("segment_panel.csv"))
+    stress = st.table(a, scen, **kw)
+    rev = pd.DataFrame([{"limit": lab, "permanent_margin_loss_points": st.reverse(a, m, l, **kw)} for lab, m, l in (
+        ("net debt / EBITDA reaches 1.25x", "leverage", 1.25), ("net debt / EBITDA reaches 1.5x", "leverage", 1.5),
+        ("net debt / EBITDA reaches 2.0x", "leverage", 2.0), ("free cash flow only just covers the dividend", "dividend_cover", 1.0))])
+    liq = tr.liquidity(a, {k: si.run(a, s, **kw) for k, s in scen.items()})
+    mix = tr.financing_mix(a, sum(chosen.acquisitions.values()), new_rate)
+    cover, proxy = tr.rating_proxy(tr.OPERATING_INCOME_FY2026, tr.INTEREST_FY2026)
+    bva = read("budget_vs_actual.csv")
+    miss = lambda m: float(np.sqrt((((bva["actual"] - (bva["initial_low"] + bva["initial_high"]) / 2)[bva["metric"] == m]).dropna() ** 2).mean()))
+    check = pd.DataFrame([
+        {"measure": "organic sales growth, points", "simulated_sd": runs["plan"]["organic"][:, 0].std(), "actual_miss_vs_guidance": miss("organic_sales_growth")},
+        {"measure": "EPS growth, points", "simulated_sd": (runs["plan"]["eps"][:, 0] / a.base_eps * 100).std(), "actual_miss_vs_guidance": miss("core_eps_growth")}])
+    for name, df in {"risk_distribution": dist, "risk_probabilities": prob, "risk_stress": stress, "risk_reverse_stress": rev, "risk_check": check,
+                     "treasury_refinancing": refi, "treasury_liquidity": liq, "treasury_financing_mix": mix}.items():
+        df.to_csv(PROCESSED_DIR / f"{name}.csv", index=False)
+    leverage_fan(dist[dist["run"] == "portfolio, funded with debt"], LEVERAGE_CEILING)
+    pd.set_option("display.width", 230, "display.max_columns", 30)
+    show_ = lambda t, d: print(f"\n{t}\n" + d.round(3).to_string(index=False))
+    print(f"persistence: growth {model.rho_growth:.2f}, margin {model.rho_margin:.2f}; interest cover {cover:.1f}x (proxy band {proxy})")
+    show_("Simulation against P&G's record", check)
+    show_("Plan distribution", dist[(dist["run"] == "plan") & dist["item"].isin(["eps", "fcf", "leverage"])].drop(columns="run"))
+    show_("Probabilities", prob)
+    show_("Stress cases", stress)
+    show_("Reverse stress", rev)
+    show_("Refinancing", refi)
+    show_("Liquidity, 12 months, markets closed", liq[["case", "response", "surplus_without_364d", "surplus", "coverage"]])
+    show_("Paying for the bolt-ons", mix)
+
+
 def show() -> None:
     pd.set_option("display.width", 200)
     b = pd.read_csv(PROCESSED_DIR / "budget_vs_actual.csv")
@@ -198,9 +264,9 @@ def _git() -> str | None:
 
 def main(argv=None) -> None:
     ap = argparse.ArgumentParser(prog="sca")
-    ap.add_argument("cmd", choices=["download", "build", "show", "plan", "perform", "allocate"])
+    ap.add_argument("cmd", choices=["download", "build", "show", "plan", "perform", "allocate", "risk"])
     a = ap.parse_args(argv)
-    {"download": download, "build": build, "show": show, "plan": plan, "perform": perform, "allocate": allocate}[a.cmd]()
+    {"download": download, "build": build, "show": show, "plan": plan, "perform": perform, "allocate": allocate, "risk": risk}[a.cmd]()
 
 
 if __name__ == "__main__":
