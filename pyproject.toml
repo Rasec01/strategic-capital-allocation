@@ -1,0 +1,8 @@
+[project]
+name = "sca"
+version = "0.1.0"
+description = "Strategic capital allocation and FP&A on The Procter & Gamble Company, from SEC filings"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

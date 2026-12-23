@@ -1,0 +1,101 @@
+"""Command line: python -m sca <command>
+
+  download   fetch P&G filings from SEC EDGAR into data/raw (needs SEC_USER_AGENT)
+  build      parse them into data/processed and write a run manifest
+  show       print the budget-vs-actual table
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import platform
+import subprocess
+import sys
+from datetime import datetime, timezone
+
+import pandas as pd
+
+from .config import PROCESSED_DIR, RAW_DIR, ROOT, RUNS_DIR, cik10
+
+
+def _sha(path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def download() -> None:
+    from .data.edgar import annual_and_earnings_filings, download_companyfacts, download_filing_documents, download_submissions
+
+    download_companyfacts()
+    download_submissions()
+    done = download_filing_documents(annual_and_earnings_filings())
+    n10k = sum(f["form"] == "10-K" for f in done)
+    print(f"companyfacts + {n10k} annual reports (XBRL) + {len(done) - n10k} earnings releases -> data/raw/")
+
+
+def build() -> dict:
+    from .data.facts import group_panel, load_companyfacts, wide
+    from .data.guidance import actuals_panel, guidance_panel
+    from .data.register import REGISTER, budget_vs_actual, build_register
+    from .data.releases import drivers_panel
+    from .data.segments import segment_panel
+
+    PROCESSED_DIR.mkdir(parents=True, exist_ok=True)
+    facts_path = RAW_DIR / f"companyfacts_CIK{cik10()}.json"
+    group = group_panel(load_companyfacts(facts_path))
+    segments = segment_panel()
+    drivers = drivers_panel()
+    guidance = guidance_panel()
+    actuals = actuals_panel()
+    register = build_register(guidance)
+    bva = budget_vs_actual(register, actuals, wide(group))
+
+    outputs = {
+        "group_panel.csv": group, "segment_panel.csv": segments, "sales_drivers.csv": drivers,
+        "guidance_all.csv": guidance, "actuals.csv": actuals, "budget_vs_actual.csv": bva,
+    }
+    for name, df in outputs.items():
+        df.to_csv(PROCESSED_DIR / name, index=False)
+    # the reviewed register is versioned in the repo; a rebuild must reproduce it exactly
+    fresh = register.to_csv(index=False)
+    if REGISTER.exists() and REGISTER.read_text() != fresh:
+        print("WARNING: guidance register differs from the reviewed version in data/reference/")
+
+    manifest = {
+        "run_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "code_version": _git(),
+        "python": sys.version.split()[0], "platform": platform.platform(),
+        "inputs": {"companyfacts": _sha(facts_path),
+                   "filings_manifest": _sha(RAW_DIR / "filings" / "manifest.json")},
+        "outputs": {n: {"rows": len(df), "sha256": _sha(PROCESSED_DIR / n)} for n, df in outputs.items()},
+    }
+    run_dir = RUNS_DIR / manifest["run_utc"].replace(":", "")
+    run_dir.mkdir(parents=True, exist_ok=True)
+    (run_dir / "manifest.json").write_text(json.dumps(manifest, indent=2))
+    for n, o in manifest["outputs"].items():
+        print(f"{n:24s} {o['rows']:5d} rows")
+    return manifest
+
+
+def show() -> None:
+    pd.set_option("display.width", 200)
+    b = pd.read_csv(PROCESSED_DIR / "budget_vs_actual.csv")
+    print(b.to_string(index=False))
+
+
+def _git() -> str | None:
+    try:
+        return subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip() or None
+    except Exception:
+        return None
+
+
+def main(argv=None) -> None:
+    ap = argparse.ArgumentParser(prog="sca")
+    ap.add_argument("cmd", choices=["download", "build", "show"])
+    a = ap.parse_args(argv)
+    {"download": download, "build": build, "show": show}[a.cmd]()
+
+
+if __name__ == "__main__":
+    main()
