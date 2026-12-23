@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/pagesMetadata/1.0.0/schema.json",
+  "pageOrder": [
+    "p1_summary",
+    "p2_performance",
+    "p3_plan",
+    "p4_capital",
+    "p5_risk",
+    "p6_checks"
+  ],
+  "activePageName": "p1_summary"
+}

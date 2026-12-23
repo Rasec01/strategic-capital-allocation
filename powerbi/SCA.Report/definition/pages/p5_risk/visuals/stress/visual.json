@@ -1,0 +1,170 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "stress",
+  "position": {
+    "x": 24.0,
+    "y": 398,
+    "z": 5000,
+    "width": 609.0,
+    "height": 298,
+    "tabOrder": 5000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Stress Cases"
+                    }
+                  },
+                  "Property": "Stress case"
+                }
+              },
+              "queryRef": "Stress Cases.Stress case",
+              "nativeQueryRef": "Stress case"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "EPS, buybacks as planned"
+                }
+              },
+              "queryRef": "_Measures.EPS, buybacks as planned",
+              "nativeQueryRef": "EPS, buybacks as planned",
+              "displayName": "EPS FY2027"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Peak leverage, buybacks as planned"
+                }
+              },
+              "queryRef": "_Measures.Peak leverage, buybacks as planned",
+              "nativeQueryRef": "Peak leverage, buybacks as planned",
+              "displayName": "Peak leverage"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Peak leverage, buybacks suspended"
+                }
+              },
+              "queryRef": "_Measures.Peak leverage, buybacks suspended",
+              "nativeQueryRef": "Peak leverage, buybacks suspended",
+              "displayName": "If buybacks stop"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Stress Cases"
+                  }
+                },
+                "Property": "Stress case"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "objects": {
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Suspending buybacks for two years protects the balance sheet'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Peak leverage is the highest net debt / EBITDA in FY2027-FY2031'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Suspending buybacks for two years protects the balance sheet. Peak leverage is the highest net debt / EBITDA in FY2027-FY2031'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

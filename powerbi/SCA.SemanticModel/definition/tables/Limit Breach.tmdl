@@ -1,0 +1,57 @@
+/// Share of simulated plans in which net debt / EBITDA passes the limit.
+table 'Limit Breach'
+	lineageTag: 6b4e5e34-372c-5935-96c8-01e19a7485ad
+
+	column 'Fiscal year'
+		dataType: int64
+		formatString: 0
+		lineageTag: 8536f932-0f9b-55dd-ad60-b9baef463d01
+		summarizeBy: none
+		sourceColumn: Fiscal year
+
+	column Funding
+		dataType: string
+		lineageTag: c64c6e96-b35e-50e2-a99e-b23a4c8c74b7
+		summarizeBy: none
+		sourceColumn: Funding
+
+	column 'Above 1.25x'
+		dataType: double
+		formatString: 0.0%
+		lineageTag: b3480ed3-7ad5-5a58-bac6-837b9664ac54
+		summarizeBy: none
+		sourceColumn: Above 1.25x
+
+	column 'Above 1.5x'
+		dataType: double
+		formatString: 0.0%
+		lineageTag: eff9f16e-1972-5867-b194-8c8d2914ff16
+		summarizeBy: none
+		sourceColumn: Above 1.5x
+
+	partition 'Limit Breach' = m
+		mode: import
+		source =
+				let
+				    Source = #table(
+				        type table [#"Fiscal year" = Int64.Type, #"Funding" = text, #"Above 1.25x" = number, #"Above 1.5x" = number],
+				        {
+				            {2027, "Plan only", 0.1947, 0.0016},
+				            {2028, "Plan only", 0.2168, 0.0148},
+				            {2029, "Plan only", 0.2201, 0.0309},
+				            {2030, "Plan only", 0.2229, 0.0535},
+				            {2031, "Plan only", 0.2258, 0.0712},
+				            {2027, "Projects, new debt", 0.4058, 0.01},
+				            {2028, "Projects, new debt", 0.4574, 0.0595},
+				            {2029, "Projects, new debt", 0.4312, 0.1031},
+				            {2030, "Projects, new debt", 0.3669, 0.111},
+				            {2031, "Projects, new debt", 0.3439, 0.127},
+				            {2027, "Projects, fewer buybacks", 0.1977, 0.0016},
+				            {2028, "Projects, fewer buybacks", 0.227, 0.0157},
+				            {2029, "Projects, fewer buybacks", 0.23, 0.0337},
+				            {2030, "Projects, fewer buybacks", 0.216, 0.0506},
+				            {2031, "Projects, fewer buybacks", 0.2226, 0.0703}
+				        }
+				    )
+				in
+				    Source

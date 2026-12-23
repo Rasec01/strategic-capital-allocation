@@ -1,0 +1,155 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "cards",
+  "position": {
+    "x": 24,
+    "y": 84,
+    "z": 1000,
+    "width": 1232,
+    "height": 96,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "FY2026 net sales"
+                }
+              },
+              "queryRef": "_Measures.FY2026 net sales",
+              "nativeQueryRef": "FY2026 net sales",
+              "displayName": "FY2026 net sales"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "FY2027 plan EPS"
+                }
+              },
+              "queryRef": "_Measures.FY2027 plan EPS",
+              "nativeQueryRef": "FY2027 plan EPS",
+              "displayName": "FY2027 EPS, plan"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "FY2027 plan leverage"
+                }
+              },
+              "queryRef": "_Measures.FY2027 plan leverage",
+              "nativeQueryRef": "FY2027 plan leverage",
+              "displayName": "FY2027 net debt / EBITDA"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Project portfolio NPV"
+                }
+              },
+              "queryRef": "_Measures.Project portfolio NPV",
+              "nativeQueryRef": "Project portfolio NPV",
+              "displayName": "NPV of best portfolio"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "FY2027 chance over limit"
+                }
+              },
+              "queryRef": "_Measures.FY2027 chance over limit",
+              "nativeQueryRef": "FY2027 chance over limit",
+              "displayName": "Over 1.25x if debt-funded"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Liquidity surplus, plan"
+                }
+              },
+              "queryRef": "_Measures.Liquidity surplus, plan",
+              "nativeQueryRef": "Liquidity surplus, plan",
+              "displayName": "12-month liquidity surplus"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Six headline figures'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,34 @@
+/// How the chosen projects are paid for.
+table Funding
+	lineageTag: 06afed2c-e5f6-5373-bfcd-9a2473f8dc6a
+
+	column Funding
+		dataType: string
+		isKey
+		lineageTag: e9841b67-fe86-53a2-b8e5-b65c20dea0f4
+		summarizeBy: none
+		sourceColumn: Funding
+		sortByColumn: 'Funding order'
+
+	column 'Funding order'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 0a329558-fd3b-5bf9-b067-054120ece223
+		summarizeBy: none
+		sourceColumn: Funding order
+
+	partition Funding = m
+		mode: import
+		source =
+				let
+				    Source = #table(
+				        type table [#"Funding" = text, #"Funding order" = Int64.Type],
+				        {
+				            {"Plan only", 1},
+				            {"Projects, new debt", 2},
+				            {"Projects, fewer buybacks", 3}
+				        }
+				    )
+				in
+				    Source

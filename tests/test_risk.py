@@ -15,7 +15,7 @@ def toy() -> Assumptions:
     T, each = len(YEARS), lambda v: {s: [v] * len(YEARS) for s in SEGMENTS}
     return Assumptions(volume=each(1.0), price=each(1.0), mix=each(0.5), fx=each(-0.3), acquisitions=each(0.2), ebt_margin=each(0.25),
                        da_ratio={s: 0.03 for s in SEGMENTS}, capex_share={s: 0.2 for s in SEGMENTS}, capex_pct_sales=[5, 4.5, 4.5, 4.5, 4.5],
-                       corporate_sales=[900.0] * T, corporate_ebt=[-800.0] * T, corporate_da=[400.0] * T, tax_rate=0.21, nci_share=0.006,
+                       corporate_sales=[900.0] * T, corporate_ebt=[-800.0] * T, corporate_da=[400.0] * T, net_interest=[450.0] * T, tax_rate=0.21, nci_share=0.006,
                        nwc_pct_sales=-2.4, dividend_growth=5.0, buybacks=[5000.0] * T, acquisition_cash=[3900.0, 0, 0, 0, 0], share_price=[174.0] * T,
                        base_sales=dict(zip(SEGMENTS, (16000.0, 6900.0, 12400.0, 30300.0, 20400.0))), base_corporate_sales=900.0,
                        base_net_debt=24000.0, base_dividends=10200.0, base_shares=2420.0, base_net_income=16000.0, base_eps=6.6)
@@ -98,3 +98,14 @@ def test_simulated_growth_is_in_line_with_guidance_misses():
     b = read("budget_vs_actual.csv").query("metric == 'organic_sales_growth'").dropna(subset=["actual"])
     miss = np.sqrt(((b["actual"] - (b["initial_low"] + b["initial_high"]) / 2) ** 2).mean())
     assert 0.7 < sd / miss < 1.4
+
+
+def test_ebitda_is_before_all_interest():
+    """EBITDA = pre-tax earnings + net interest + D&A, and paying for something with debt must not change it."""
+    a = toy()
+    g = project(a).query("scope == 'Group'").pivot(index="item", columns="fy", values="value")
+    assert np.allclose(g.loc["ebitda", YEARS], g.loc["ebt", YEARS] + g.loc["da", YEARS] + np.array(a.net_interest))
+    base = si.run(a, si.zero(), debt_rate=0.05)
+    more = si.run(a, si.zero(), debt_rate=0.05, extra_debt=np.full(len(YEARS), 1000.0))
+    assert (more["ebt"][:, 1:] < base["ebt"][:, 1:]).all()
+    assert np.allclose(more["ebitda"], base["ebitda"])

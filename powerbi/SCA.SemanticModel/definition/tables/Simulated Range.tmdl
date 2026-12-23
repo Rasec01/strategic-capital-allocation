@@ -1,0 +1,99 @@
+/// Percentiles of 10,000 simulated plans.
+table 'Simulated Range'
+	lineageTag: 61079014-f8df-5da1-b21e-c4d8ba62bc26
+
+	column 'Fiscal year'
+		dataType: int64
+		formatString: 0
+		lineageTag: bd7c9d9e-fd6b-5d53-9481-2c5230237f86
+		summarizeBy: none
+		sourceColumn: Fiscal year
+
+	column Funding
+		dataType: string
+		lineageTag: 2dd2859d-a558-51d5-9055-1ed22078627d
+		summarizeBy: none
+		sourceColumn: Funding
+
+	column 'Simulated metric'
+		dataType: string
+		lineageTag: 44d93094-b625-5d51-b05e-8f0672a9b1c1
+		summarizeBy: none
+		sourceColumn: Simulated metric
+
+	column P5
+		dataType: double
+		formatString: 0.00
+		lineageTag: 031e0aaf-bf3d-5e16-a8a5-08bf7ef0703f
+		summarizeBy: none
+		sourceColumn: P5
+
+	column P25
+		dataType: double
+		formatString: 0.00
+		lineageTag: ff4f7db0-6739-5f9f-bb2f-2ab09e4241f5
+		summarizeBy: none
+		sourceColumn: P25
+
+	column P50
+		dataType: double
+		formatString: 0.00
+		lineageTag: 6a1bac3b-804f-5225-8100-2490b8298e9e
+		summarizeBy: none
+		sourceColumn: P50
+
+	column P75
+		dataType: double
+		formatString: 0.00
+		lineageTag: e3581cb6-6706-550d-bc80-6fb558bb1b50
+		summarizeBy: none
+		sourceColumn: P75
+
+	column P95
+		dataType: double
+		formatString: 0.00
+		lineageTag: f2059cf7-1641-5669-ad3f-25469c2dec4a
+		summarizeBy: none
+		sourceColumn: P95
+
+	partition 'Simulated Range' = m
+		mode: import
+		source =
+				let
+				    Source = #table(
+				        type table [#"Fiscal year" = Int64.Type, #"Funding" = text, #"Simulated metric" = text, #"P5" = number, #"P25" = number, #"P50" = number, #"P75" = number, #"P95" = number],
+				        {
+				            {2027, "Plan only", "Earnings per share, $", 6.12535184, 6.51881056, 6.78565892, 7.0567899, 7.45680208},
+				            {2028, "Plan only", "Earnings per share, $", 6.19297791, 6.67645934, 7.03488901, 7.39960738, 7.93462786},
+				            {2029, "Plan only", "Earnings per share, $", 6.29603894, 6.89702107, 7.3286112, 7.76527425, 8.4269729},
+				            {2030, "Plan only", "Earnings per share, $", 6.43225753, 7.12458657, 7.62930831, 8.13816932, 8.93976462},
+				            {2031, "Plan only", "Earnings per share, $", 6.62487728, 7.37877621, 7.94059421, 8.54547193, 9.43365501},
+				            {2027, "Plan only", "Net debt / EBITDA", 1.00620625, 1.09506823, 1.16040581, 1.22893283, 1.34061059},
+				            {2028, "Plan only", "Net debt / EBITDA", 0.89802172, 1.0283807, 1.12670032, 1.23262493, 1.39371293},
+				            {2029, "Plan only", "Net debt / EBITDA", 0.78487039, 0.9592064, 1.08953719, 1.22770748, 1.45104284},
+				            {2030, "Plan only", "Net debt / EBITDA", 0.67029578, 0.89217725, 1.05085086, 1.22685641, 1.50818642},
+				            {2031, "Plan only", "Net debt / EBITDA", 0.55676688, 0.81461939, 1.01617448, 1.2244638, 1.5644776},
+				            {2027, "Projects, new debt", "Earnings per share, $", 6.12535184, 6.51881056, 6.78565892, 7.0567899, 7.45680208},
+				            {2028, "Projects, new debt", "Earnings per share, $", 6.1626334, 6.64611483, 7.0045445, 7.36926287, 7.90428334},
+				            {2029, "Projects, new debt", "Earnings per share, $", 6.24320752, 6.84418965, 7.27577978, 7.71244282, 8.37414148},
+				            {2030, "Projects, new debt", "Earnings per share, $", 6.36966764, 7.06199668, 7.56671843, 8.07557943, 8.87717473},
+				            {2031, "Projects, new debt", "Earnings per share, $", 6.56785949, 7.32175842, 7.88357643, 8.48845415, 9.37663722},
+				            {2027, "Projects, new debt", "Net debt / EBITDA", 1.06637354, 1.15822777, 1.22579899, 1.29664424, 1.41211236},
+				            {2028, "Projects, new debt", "Net debt / EBITDA", 0.99635349, 1.13312092, 1.23562144, 1.34672162, 1.51577839},
+				            {2029, "Projects, new debt", "Net debt / EBITDA", 0.89462462, 1.07712216, 1.21435922, 1.35802954, 1.5914024},
+				            {2030, "Projects, new debt", "Net debt / EBITDA", 0.76644169, 0.99529975, 1.1584785, 1.34096131, 1.63256347},
+				            {2031, "Projects, new debt", "Net debt / EBITDA", 0.65233608, 0.91858996, 1.12620787, 1.34043743, 1.69371349},
+				            {2027, "Projects, fewer buybacks", "Earnings per share, $", 6.11365394, 6.50636125, 6.7727, 7.04331318, 7.44256144},
+				            {2028, "Projects, fewer buybacks", "Earnings per share, $", 6.16029626, 6.64128635, 6.99786906, 7.36070806, 7.89297161},
+				            {2029, "Projects, fewer buybacks", "Earnings per share, $", 6.25017556, 6.84698798, 7.27558367, 7.70921709, 8.36632477},
+				            {2030, "Projects, fewer buybacks", "Earnings per share, $", 6.38043242, 7.06760802, 7.56857281, 8.07364604, 8.86927456},
+				            {2031, "Projects, fewer buybacks", "Earnings per share, $", 6.57819123, 7.32640861, 7.88399262, 8.48431184, 9.36580135},
+				            {2027, "Projects, fewer buybacks", "Net debt / EBITDA", 1.00774033, 1.0966786, 1.16207397, 1.230659, 1.34243366},
+				            {2028, "Projects, fewer buybacks", "Net debt / EBITDA", 0.90206918, 1.03264394, 1.13123954, 1.23737117, 1.39873932},
+				            {2029, "Projects, fewer buybacks", "Net debt / EBITDA", 0.79196958, 0.96680609, 1.09749558, 1.23580443, 1.46002419},
+				            {2030, "Projects, fewer buybacks", "Net debt / EBITDA", 0.6649243, 0.88619129, 1.04461077, 1.2203625, 1.50120413},
+				            {2031, "Projects, fewer buybacks", "Net debt / EBITDA", 0.55423477, 0.8119335, 1.0131855, 1.22151797, 1.56123896}
+				        }
+				    )
+				in
+				    Source

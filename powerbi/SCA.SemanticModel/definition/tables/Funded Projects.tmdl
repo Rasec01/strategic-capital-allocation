@@ -1,0 +1,101 @@
+/// Projects each method funds and the year they start.
+table 'Funded Projects'
+	lineageTag: fac9bf08-d584-5e00-82f0-fc3a087c1975
+
+	column 'Selection method'
+		dataType: string
+		lineageTag: 38dbcbb8-7067-5ada-b07c-2d057747e101
+		summarizeBy: none
+		sourceColumn: Selection method
+
+	column 'Project ID'
+		dataType: string
+		lineageTag: 38b53d82-8bd7-535e-9821-9de3ff98ca43
+		summarizeBy: none
+		sourceColumn: Project ID
+
+	column 'Start year'
+		dataType: int64
+		formatString: 0
+		lineageTag: 35f1fb72-43cf-5ef3-9126-7a21a2176f7e
+		summarizeBy: none
+		sourceColumn: Start year
+
+	partition 'Funded Projects' = m
+		mode: import
+		source =
+				let
+				    Source = #table(
+				        type table [#"Selection method" = text, #"Project ID" = text, #"Start year" = Int64.Type],
+				        {
+				            {"Optimiser", "P02", 2028},
+				            {"Optimiser", "P03", 2029},
+				            {"Optimiser", "P04", 2029},
+				            {"Optimiser", "P05", 2027},
+				            {"Optimiser", "P06", 2029},
+				            {"Optimiser", "P07", 2029},
+				            {"Optimiser", "P08", 2028},
+				            {"Optimiser", "P09", 2027},
+				            {"Optimiser", "P10", 2027},
+				            {"Optimiser", "P12", 2028},
+				            {"Optimiser", "P14", 2027},
+				            {"Optimiser", "P15", 2027},
+				            {"Optimiser", "P16", 2027},
+				            {"Optimiser", "P17", 2027},
+				            {"Optimiser", "P18", 2029},
+				            {"Optimiser", "P19", 2029},
+				            {"Optimiser", "P20", 2028},
+				            {"Ranked by IRR", "P02", 2027},
+				            {"Ranked by IRR", "P03", 2029},
+				            {"Ranked by IRR", "P04", 2029},
+				            {"Ranked by IRR", "P05", 2028},
+				            {"Ranked by IRR", "P06", 2028},
+				            {"Ranked by IRR", "P07", 2029},
+				            {"Ranked by IRR", "P08", 2029},
+				            {"Ranked by IRR", "P09", 2028},
+				            {"Ranked by IRR", "P10", 2028},
+				            {"Ranked by IRR", "P11", 2029},
+				            {"Ranked by IRR", "P12", 2028},
+				            {"Ranked by IRR", "P14", 2027},
+				            {"Ranked by IRR", "P15", 2028},
+				            {"Ranked by IRR", "P16", 2027},
+				            {"Ranked by IRR", "P17", 2027},
+				            {"Ranked by IRR", "P18", 2029},
+				            {"Ranked by IRR", "P20", 2027},
+				            {"Ranked by profitability index", "P02", 2027},
+				            {"Ranked by profitability index", "P03", 2029},
+				            {"Ranked by profitability index", "P04", 2029},
+				            {"Ranked by profitability index", "P05", 2028},
+				            {"Ranked by profitability index", "P06", 2028},
+				            {"Ranked by profitability index", "P07", 2029},
+				            {"Ranked by profitability index", "P08", 2029},
+				            {"Ranked by profitability index", "P09", 2028},
+				            {"Ranked by profitability index", "P10", 2028},
+				            {"Ranked by profitability index", "P11", 2029},
+				            {"Ranked by profitability index", "P12", 2028},
+				            {"Ranked by profitability index", "P14", 2027},
+				            {"Ranked by profitability index", "P15", 2028},
+				            {"Ranked by profitability index", "P16", 2027},
+				            {"Ranked by profitability index", "P17", 2027},
+				            {"Ranked by profitability index", "P18", 2029},
+				            {"Ranked by profitability index", "P20", 2027},
+				            {"Ranked by NPV", "P01", 2027},
+				            {"Ranked by NPV", "P03", 2028},
+				            {"Ranked by NPV", "P04", 2029},
+				            {"Ranked by NPV", "P05", 2029},
+				            {"Ranked by NPV", "P06", 2028},
+				            {"Ranked by NPV", "P07", 2029},
+				            {"Ranked by NPV", "P08", 2028},
+				            {"Ranked by NPV", "P09", 2029},
+				            {"Ranked by NPV", "P10", 2029},
+				            {"Ranked by NPV", "P11", 2029},
+				            {"Ranked by NPV", "P12", 2028},
+				            {"Ranked by NPV", "P14", 2029},
+				            {"Ranked by NPV", "P15", 2029},
+				            {"Ranked by NPV", "P16", 2029},
+				            {"Ranked by NPV", "P17", 2027},
+				            {"Ranked by NPV", "P20", 2027}
+				        }
+				    )
+				in
+				    Source

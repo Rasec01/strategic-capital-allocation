@@ -1,0 +1,145 @@
+/// Segment results from the 10-Ks and the base plan.
+table 'Segment Financials'
+	lineageTag: e193392f-db0c-5426-bd6b-cd5203d81026
+
+	column 'Fiscal year'
+		dataType: int64
+		formatString: 0
+		lineageTag: 9fef3eeb-5560-5519-9cd3-61c2ef469d70
+		summarizeBy: none
+		sourceColumn: Fiscal year
+
+	column Segment
+		dataType: string
+		lineageTag: abe85766-2f0e-59e2-9fc2-e8bc20ddaafc
+		summarizeBy: none
+		sourceColumn: Segment
+
+	column Sales
+		dataType: double
+		formatString: #,0
+		lineageTag: 54834c25-d407-5a85-abd4-6e8eb4e01586
+		summarizeBy: none
+		sourceColumn: Sales
+
+	column 'Segment pre-tax income'
+		dataType: double
+		formatString: #,0
+		lineageTag: d413a904-08ee-5c94-bfde-a5e97b395525
+		summarizeBy: none
+		sourceColumn: Segment pre-tax income
+
+	column 'Segment capital spending'
+		dataType: double
+		formatString: #,0
+		lineageTag: 61ee823d-0d6f-5ffd-b450-8bc74f98f04d
+		summarizeBy: none
+		sourceColumn: Segment capital spending
+
+	partition 'Segment Financials' = m
+		mode: import
+		source =
+				let
+				    Source = #table(
+				        type table [#"Fiscal year" = Int64.Type, #"Segment" = text, #"Sales" = number, #"Segment pre-tax income" = number, #"Segment capital spending" = number],
+				        {
+				            {2016, "Baby, Feminine & Family Care", 18505, 4042, 1261},
+				            {2016, "Beauty", 11477, 2636, 435},
+				            {2016, "Corporate", 422, -1379, 323},
+				            {2016, "Fabric & Home Care", 20730, 4249, 672},
+				            {2016, "Grooming", 6815, 2009, 383},
+				            {2016, "Health Care", 7350, 1812, 240},
+				            {2017, "Baby, Feminine & Family Care", 18252, 3868, 1197},
+				            {2017, "Beauty", 11429, 2546, 599},
+				            {2017, "Corporate", 505, -1289, 167},
+				            {2017, "Fabric & Home Care", 20717, 4249, 797},
+				            {2017, "Grooming", 6642, 1985, 341},
+				            {2017, "Health Care", 7513, 1898, 283},
+				            {2018, "Baby, Feminine & Family Care", 18080, 3527, 1016},
+				            {2018, "Beauty", 12406, 3042, 766},
+				            {2018, "Corporate", 497, -1157, 221},
+				            {2018, "Fabric & Home Care", 21441, 4191, 1020},
+				            {2018, "Grooming", 6551, 1801, 364},
+				            {2018, "Health Care", 7857, 1922, 330},
+				            {2019, "Baby, Feminine & Family Care", 17806, 3593, 819},
+				            {2019, "Beauty", 12897, 3282, 634},
+				            {2019, "Corporate", 484, -9168, 180},
+				            {2019, "Fabric & Home Care", 22080, 4601, 984},
+				            {2019, "Grooming", 6199, 1777, 367},
+				            {2019, "Health Care", 8218, 1984, 363},
+				            {2020, "Baby, Feminine & Family Care", 18364, 4534, 764},
+				            {2020, "Beauty", 13359, 3437, 397},
+				            {2020, "Corporate", 395, -1332, 382},
+				            {2020, "Fabric & Home Care", 23735, 5426, 887},
+				            {2020, "Grooming", 6069, 1613, 305},
+				            {2020, "Health Care", 9028, 2156, 338},
+				            {2021, "Baby, Feminine & Family Care", 18850, 4723, 814},
+				            {2021, "Beauty", 14417, 4018, 386},
+				            {2021, "Corporate", 441, -1238, -74},
+				            {2021, "Fabric & Home Care", 26014, 5986, 1006},
+				            {2021, "Grooming", 6440, 1728, 291},
+				            {2021, "Health Care", 9956, 2398, 364},
+				            {2022, "Baby, Feminine & Family Care", 19736, 4267, 932},
+				            {2022, "Beauty", 14740, 3946, 331},
+				            {2022, "Corporate", 744, -400, 235},
+				            {2022, "Fabric & Home Care", 27556, 5729, 988},
+				            {2022, "Grooming", 6587, 1835, 260},
+				            {2022, "Health Care", 10824, 2618, 410},
+				            {2023, "Baby, Feminine & Family Care", 20217, 4623, 994},
+				            {2023, "Beauty", 15008, 4009, 287},
+				            {2023, "Corporate", 765, -1147, 36},
+				            {2023, "Fabric & Home Care", 28371, 6303, 979},
+				            {2023, "Grooming", 6419, 1806, 300},
+				            {2023, "Health Care", 11226, 2759, 466},
+				            {2024, "Baby, Feminine & Family Care", 20277, 5253, 979},
+				            {2024, "Beauty", 15220, 3805, 280},
+				            {2024, "Corporate", 601, -2422, 126},
+				            {2024, "Fabric & Home Care", 29495, 7339, 1076},
+				            {2024, "Grooming", 6654, 1845, 337},
+				            {2024, "Health Care", 11793, 2941, 524},
+				            {2025, "Baby, Feminine & Family Care", 20248, 5214, 1080},
+				            {2025, "Beauty", 14964, 3454, 328},
+				            {2025, "Corporate", 794, -1061, 180},
+				            {2025, "Fabric & Home Care", 29617, 7459, 1208},
+				            {2025, "Grooming", 6662, 1952, 451},
+				            {2025, "Health Care", 11998, 3149, 526},
+				            {2026, "Baby, Feminine & Family Care", 20401, 5145, 1520},
+				            {2026, "Beauty", 16023, 3473, 415},
+				            {2026, "Corporate", 919, -660, 93},
+				            {2026, "Fabric & Home Care", 30314, 7290, 1250},
+				            {2026, "Grooming", 6918, 1966, 540},
+				            {2026, "Health Care", 12456, 3163, 592},
+				            {2027, "Baby, Feminine & Family Care", 20609.5252524, 5197.72226865, 1577.82901301},
+				            {2027, "Beauty", 16365.9668218, 3548.14160696, 430.64290869},
+				            {2027, "Corporate", 919, -860.5, null},
+				            {2027, "Fabric & Home Care", 31039.4117679, 7464.97853019, 1297.75428051},
+				            {2027, "Grooming", 6997.8619784, 1988.79237426, 560.59758457},
+				            {2027, "Health Care", 13692.1485795, 3476.43652434, 614.37193321},
+				            {2028, "Baby, Feminine & Family Care", 20872.8460733, 5264.13177969, 1460.02341752},
+				            {2028, "Beauty", 16803.851708, 3643.0750503, 398.48977684},
+				            {2028, "Corporate", 919, -860.5, null},
+				            {2028, "Fabric & Home Care", 31967.87529, 7688.27400724, 1200.85993103},
+				            {2028, "Grooming", 7098.8418682, 2017.49085894, 518.74163457},
+				            {2028, "Health Care", 14484.6024811, 3677.64056995, 568.50102398},
+				            {2029, "Baby, Feminine & Family Care", 21192.86829, 5344.84138274, 1503.87219628},
+				            {2029, "Beauty", 17343.3727354, 3760.04320903, 410.45759177},
+				            {2029, "Corporate", 919, -860.5, null},
+				            {2029, "Fabric & Home Care", 33115.3586111, 7964.24374596, 1236.92527135},
+				            {2029, "Grooming", 7221.76631658, 2052.42598717, 534.32096494},
+				            {2029, "Health Care", 15122.0962441, 3839.50023636, 585.57477452},
+				            {2030, "Baby, Feminine & Family Care", 21517.7970834, 5426.78842442, 1549.2040772},
+				            {2030, "Beauty", 17900.2161566, 3880.76686276, 422.83019545},
+				            {2030, "Corporate", 919, -860.5, null},
+				            {2030, "Fabric & Home Care", 34304.0307181, 8250.11938771, 1274.21045373},
+				            {2030, "Grooming", 7346.81934033, 2087.96605652, 550.42723674},
+				            {2030, "Health Care", 15787.6472698, 4008.4836418, 603.22601245},
+				            {2031, "Baby, Feminine & Family Care", 21847.7076809, 5509.99187713, 1596.07263962},
+				            {2031, "Beauty", 18474.9381417, 4005.36658912, 435.6222115},
+				            {2031, "Corporate", 919, -860.5, null},
+				            {2031, "Fabric & Home Care", 35535.370078, 8546.25650376, 1312.75954682},
+				            {2031, "Grooming", 7474.03779815, 2124.12154223, 567.07948656},
+				            {2031, "Health Care", 16482.4904096, 4184.90431499, 621.47560038}
+				        }
+				    )
+				in
+				    Source

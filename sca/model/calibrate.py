@@ -79,6 +79,7 @@ def base_case() -> Assumptions:
     a.tax_rate = round(g["income_tax"] / g["pretax_income"], 4)
     a.nci_share = round((g["net_income_incl_nci"] - g["net_income"]) / g["net_income_incl_nci"], 4)
     a.nwc_pct_sales = round((g["receivables"] + g["inventory"] - g["payables"]) / g["revenue"] * 100, 2)
+    a.net_interest = [round(g["interest_expense"] - g["interest_income"], 1)] * len(YEARS)
     a.capex_pct_sales = CAPEX_PCT
     a.dividend_growth = DIVIDEND_GROWTH
     a.buybacks = [BUYBACKS] * len(YEARS)
@@ -99,6 +100,7 @@ def base_case() -> Assumptions:
         "da ratio": "FY2026 segment D&A / sales",
         "capex": "FY2027 5.0% of sales = midpoint of the 4.5–5.5% guidance; 4.5% thereafter (assumption); split by FY2026 segment capex shares",
         "corporate": "sales and D&A at FY2026; pre-tax = average FY2025–FY2026",
+        "net interest": "FY2026 interest expense less interest income (10-K), held flat; only used to get from pre-tax earnings to EBITDA",
         "tax rate": "FY2026 effective tax rate",
         "nwc": "FY2026 (receivables + inventory - payables) / sales",
         "dividends": f"FY2026 dividends paid, growing {DIVIDEND_GROWTH}% a year per share (assumption)",

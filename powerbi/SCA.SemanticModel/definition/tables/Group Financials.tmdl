@@ -1,0 +1,108 @@
+/// Group results from the 10-Ks and the base plan. EPS is reported diluted EPS; core EPS exists for actual years only.
+table 'Group Financials'
+	lineageTag: f1b8f627-f665-5b0f-a28c-c160ea77a137
+
+	column 'Fiscal year'
+		dataType: int64
+		formatString: 0
+		lineageTag: fdcda607-5af9-53a1-a711-91afeddf89ba
+		summarizeBy: none
+		sourceColumn: Fiscal year
+
+	column 'Net sales'
+		dataType: double
+		formatString: #,0
+		lineageTag: 586bb9ba-93f4-509d-81fc-4895427fd58b
+		summarizeBy: none
+		sourceColumn: Net sales
+
+	column 'Pre-tax income'
+		dataType: double
+		formatString: #,0
+		lineageTag: 02787ec0-126e-55a8-bbfd-d8aba9e38fe7
+		summarizeBy: none
+		sourceColumn: Pre-tax income
+
+	column 'Free cash flow'
+		dataType: double
+		formatString: #,0
+		lineageTag: e1934bf0-3e01-5c8a-bcf3-2fa0783a5006
+		summarizeBy: none
+		sourceColumn: Free cash flow
+
+	column 'Capital spending'
+		dataType: double
+		formatString: #,0
+		lineageTag: c40bfe39-fd06-5656-a0d2-c9f1e9a894d6
+		summarizeBy: none
+		sourceColumn: Capital spending
+
+	column Dividends
+		dataType: double
+		formatString: #,0
+		lineageTag: 02d57f38-e821-5991-b573-6407f4bb63b3
+		summarizeBy: none
+		sourceColumn: Dividends
+
+	column Buybacks
+		dataType: double
+		formatString: #,0
+		lineageTag: 657b46a3-b939-5960-befb-2bcbd4a164be
+		summarizeBy: none
+		sourceColumn: Buybacks
+
+	column 'Net debt'
+		dataType: double
+		formatString: #,0
+		lineageTag: 3f834817-e919-5cbc-b8fd-591987a122cc
+		summarizeBy: none
+		sourceColumn: Net debt
+
+	column EBITDA
+		dataType: double
+		formatString: #,0
+		lineageTag: 8e090a1b-0a09-5ece-85ea-a24f9c23c18b
+		summarizeBy: none
+		sourceColumn: EBITDA
+
+	column 'Diluted EPS'
+		dataType: double
+		formatString: 0.00
+		lineageTag: ba320832-ee64-5865-b1c4-eeffb6d6a9b8
+		summarizeBy: none
+		sourceColumn: Diluted EPS
+
+	column 'Core EPS'
+		dataType: double
+		formatString: 0.00
+		lineageTag: 584686a9-6532-516a-8910-71f275e75648
+		summarizeBy: none
+		sourceColumn: Core EPS
+
+	partition 'Group Financials' = m
+		mode: import
+		source =
+				let
+				    Source = #table(
+				        type table [#"Fiscal year" = Int64.Type, #"Net sales" = number, #"Pre-tax income" = number, #"Free cash flow" = number, #"Capital spending" = number, #"Dividends" = number, #"Buybacks" = number, #"Net debt" = number, #"EBITDA" = number, #"Diluted EPS" = number, #"Core EPS" = number],
+				        {
+				            {2016, 65299, 13369, 12121, 3314, 7436, 4004, 23496, 16844, 3.69, 3.67},
+				            {2017, 65058, 13257, 9369, 3384, 7236, 5204, 26023, 16371, 5.59, 3.92},
+				            {2018, 66832, 13326, 11150, 3717, 7310, 7004, 28717, 16419, 3.67, 4.22},
+				            {2019, 67684, 6069, 11895, 3347, 7498, 5003, 25853, 9182, 1.43, 4.52},
+				            {2020, 70950, 15834, 14330, 3073, 7789, 7405, 18539, 19157, 4.96, 5.12},
+				            {2021, 76118, 17615, 15584, 2787, 8263, 11009, 21700, 20807, 5.5, 5.66},
+				            {2022, 80187, 17995, 13567, 3156, 8770, 10003, 24279, 21190, 5.81, 5.81},
+				            {2023, 82006, 18353, 13786, 3062, 8999, 7353, 26361, 21516, 5.9, 5.9},
+				            {2024, 84039, 18761, 16524, 3322, 9312, 5006, 22978, 22109, 6.02, 6.59},
+				            {2025, 84284, 20167, 14044, 3773, 9872, 6500, 24952, 23452, 6.51, 6.83},
+				            {2026, 87032, 20377, 15147, 4409, 10232, 5028, 24196, 23984, 6.62, 6.89},
+				            {2027, 89623.9144, 20815.5713044, 15313.6964047, 4481.19572, 10616.1157353, 5000, 28398.4193306, 24503.3156305, 6.80677278, null},
+				            {2028, 92147.0174206, 21430.1122661, 16211.1768154, 4146.61578393, 11013.0630441, 5000, 28200.3055593, 25195.5247548, 7.09239114, null},
+				            {2029, 94914.4621971, 22100.5545613, 16707.2771629, 4271.15079887, 11423.1647945, 5000, 27916.1931909, 25949.571214, 7.4037221, null},
+				            {2030, 97775.5105682, 22793.6243732, 17216.2463899, 4399.89797557, 11846.7440623, 5000, 27546.6908632, 26729.0010918, 7.73043586, null},
+				            {2031, 100733.544108, 23510.1408272, 17742.3640821, 4533.00948487, 12284.1233449, 5000, 27088.4501259, 27534.7328152, 8.0733922, null}
+				        }
+				    )
+				in
+				    Source

@@ -1,0 +1,37 @@
+/// P&G's reportable segments, plus Corporate.
+table Segment
+	lineageTag: 0113429f-eb37-5b08-bb85-23e85e6ed7cc
+
+	column Segment
+		dataType: string
+		isKey
+		lineageTag: 7433e73f-fed0-5603-9842-8168f98a7496
+		summarizeBy: none
+		sourceColumn: Segment
+		sortByColumn: 'Segment order'
+
+	column 'Segment order'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 970a07b7-68f5-5820-abbd-93069ebc0b16
+		summarizeBy: none
+		sourceColumn: Segment order
+
+	partition Segment = m
+		mode: import
+		source =
+				let
+				    Source = #table(
+				        type table [#"Segment" = text, #"Segment order" = Int64.Type],
+				        {
+				            {"Fabric & Home Care", 1},
+				            {"Baby, Feminine & Family Care", 2},
+				            {"Beauty", 3},
+				            {"Health Care", 4},
+				            {"Grooming", 5},
+				            {"Corporate", 6}
+				        }
+				    )
+				in
+				    Source

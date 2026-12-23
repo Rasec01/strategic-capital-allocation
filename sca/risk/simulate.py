@@ -122,7 +122,7 @@ def run(a: Assumptions, s: Shocks, extra_interest: np.ndarray | None = None, deb
         shares = prev_shares - bb[t] / a.share_price[t]
         dividends = dps0 * (1 + a.dividend_growth / 100) ** (t + 1) * shares
         debt = prev_debt + dividends + bb[t] + a.acquisition_cash[t] - fcf + (more[t] - (more[t - 1] if t else 0))
-        ebitda = ebt + da
+        ebitda = ebt + interest + a.net_interest[t] + da  # before all interest, so financing does not change it
         for k, v in (("sales", total), ("organic", (org * prev).sum(axis=1) / prev.sum(axis=1)), ("ebt", ebt), ("ebitda", ebitda),
                      ("net_income", attributable), ("fcf", fcf), ("dividends", dividends), ("net_debt", debt), ("leverage", debt / ebitda),
                      ("eps", attributable / ((shares + prev_shares) / 2)), ("capex", capex)):

@@ -11,7 +11,7 @@ FP&A and capital-allocation platform built on **The Procter & Gamble Company**, 
 
 Outputs are an Excel model, a Power BI report and a board presentation.
 
-> **Status: step 5 of 7, risk and treasury.** The data layer, the driver-based plan, performance management and capital allocation (steps 1–4) are complete. Every historical figure is cited to its filing. See [docs/DESIGN.md](docs/DESIGN.md) for the full plan.
+> **Status: step 6 of 7, Power BI report.** The data layer, the driver-based plan, performance management, capital allocation, and risk and treasury (steps 1–5) are complete. Every historical figure is cited to its filing. See [docs/DESIGN.md](docs/DESIGN.md) for the full plan.
 
 ## Quick start
 
@@ -25,6 +25,7 @@ python -m sca plan       # FY2027–FY2031 base case + Excel model (data/process
 python -m sca perform    # budget vs actual in $, bridges, FY2027 tracking (data/processed/perf_*.csv)
 python -m sca allocate   # project evaluation + optimal portfolio + workbook (data/processed/capital_projects.xlsx)
 python -m sca risk       # Monte Carlo, stress cases, liquidity, refinancing (data/processed/risk_*.csv, treasury_*.csv)
+python -m sca powerbi    # Power BI project (powerbi/SCA.pbip)
 python -m pytest -q
 ```
 
@@ -178,7 +179,7 @@ A mixed-integer programme ([`optimise.py`](sca/capital/optimise.py), solved with
 
 - **Ranking by IRR misses the pair that only pays together.** The data platform (P18) has one of the lowest IRRs, 14.7%, but it unlocks the network automation (P19), at 21.4%. A ranked list reaches the platform too late.
 - **Scarce money favours the smaller diaper project.** The greenfield plant has the higher NPV ($373m against $249m), but debottlenecking earns more per dollar. With $100m a year more to spend, the optimiser switches to the plant.
-- **Another $100m a year of capex is worth about $77m of NPV; $100m less costs about $132m.**
+- **Another $100m a year of capex is worth about $127m of NPV; $100m less costs about $132m.**
 - **The selection is stable.** The same 17 projects are chosen with a WACC one point higher or lower. At two points higher, one bolt-on acquisition drops out.
 - **There is almost no trade-off between value and downside in this set.** The most cautious portfolio gives up $27m of NPV to improve the worst-case average by only $8m, because the best projects are also the ones that diversify.
 
@@ -195,7 +196,7 @@ Scenario shocks use the volatility and correlation of P&G's own organic growth a
 | EPS, FY2027 | $6.13 | $6.79 | $7.46 |
 | EPS, FY2031 | $6.63 | $7.94 | $9.43 |
 | Free cash flow, FY2027 | $13.7bn | $15.3bn | $16.9bn |
-| Net debt / EBITDA, FY2031 | 0.56x | 1.05x | 1.65x |
+| Net debt / EBITDA, FY2031 | 0.56x | 1.02x | 1.56x |
 
 **Check against the record.** Simulated organic growth in the first year has a standard deviation of 2.5 points; P&G's results have missed the midpoint of its July guidance by 2.3 points (root mean square, FY2017–FY2026). For EPS the simulation is wider than the record, 6.1 against 3.5 points, because it leaves out management's reactions such as cutting costs. Read the EPS range as cautious.
 
@@ -205,26 +206,41 @@ Scenario shocks use the volatility and correlation of P&G's own organic growth a
 
 | Chance of net debt above 1.25x EBITDA | FY2027 | FY2028 | FY2029 | FY2031 |
 |---|---|---|---|---|
-| Plan only | 27% | 28% | 27% | 27% |
-| With the step-4 portfolio, funded with debt | 51% | 56% | 51% | 40% |
-| With the portfolio, funded by lower buybacks | 28% | 29% | 29% | 27% |
+| Plan only | 20% | 22% | 22% | 23% |
+| With the step-4 portfolio, funded with debt | 41% | 46% | 43% | 34% |
+| With the portfolio, funded by lower buybacks | 20% | 23% | 23% | 22% |
 
-Step 4 treats 1.25x as a limit the plan must meet. Once results vary, a portfolio that uses all the headroom breaks it about half the time. Trimming buybacks to pay for the two bolt-ons brings the risk back to the plan's level and leaves EPS practically unchanged ($7.05 in FY2028 either way), because the after-tax cost of new debt is close to the earnings yield on the shares. Returns from the projects are not counted.
+EBITDA is pre-tax earnings plus net interest plus depreciation and amortisation. Step 4 treats 1.25x as a limit the plan must meet. Once results vary, the debt-funded portfolio breaks it in more than 40% of the paths in FY2027–FY2029. Trimming buybacks to pay for the two bolt-ons brings the risk back to the plan's level and leaves EPS practically unchanged ($7.05 in FY2028 either way), because the after-tax cost of new debt is close to the earnings yield on the shares. Returns from the projects are not counted.
 
 ### Stress cases
 
 | Case | EPS FY2027 | EPS FY2028 | Highest net debt / EBITDA | Same, buybacks suspended for two years |
 |---|---|---|---|---|
-| Plan | $6.78 | $7.03 | 1.19x | 0.98x |
-| Input costs, FY2022 replay | $6.29 | $6.76 | 1.32x | 1.10x |
-| Strong dollar, FY2023 replay | $6.29 | $6.50 | 1.42x | 1.11x |
-| Price war (hypothetical, prices never recover) | $5.79 | $5.60 | 2.15x | 1.62x |
-| All three together | $4.90 | $4.89 | 2.78x | 2.18x |
+| Plan | $6.78 | $7.03 | 1.16x | 0.96x |
+| Input costs, FY2022 replay | $6.29 | $6.76 | 1.29x | 1.08x |
+| Strong dollar, FY2023 replay | $6.29 | $6.50 | 1.35x | 1.08x |
+| Price war (hypothetical, prices never recover) | $5.79 | $5.60 | 2.00x | 1.55x |
+| All three together | $4.90 | $4.89 | 2.52x | 2.03x |
 
-**Reverse stress.** A permanent margin loss of 0.8 points in every segment takes leverage to 1.25x; 2.0 points takes it to 1.5x. It takes 5.5 points before free cash flow only just covers the dividend.
+**Reverse stress.** A permanent margin loss of 1.2 points in every segment takes leverage to 1.25x; 2.4 points takes it to 1.5x. It takes 5.5 points before free cash flow only just covers the dividend.
 
 ### Treasury
 
 - **Liquidity.** Suppose bond and commercial-paper markets closed for the twelve months from June 2026. Cash, free cash flow and the undrawn $8bn credit facility would cover every maturity, the dividend, the Thorne purchase and the buybacks 1.08 times, a surplus of $2.4bn. Without the $4.8bn facility that must be renewed each October, there would be a $2.4bn gap, which suspending buybacks closes. With the full facility, the price war just breaks even and the combined stress leaves a $2.2bn gap; suspending buybacks closes both.
 - **Refinancing.** $16.8bn of long-term debt matures by FY2031. It carries about 3.3% on average; rolling it at 5.72% adds $78m of interest in FY2027 and $379m in FY2031, about $0.13 of EPS.
 - **Credit quality.** Operating income covers interest 22.5 times. In Damodaran's coverage bands that is the AAA range, but it is a rough proxy: P&G is rated Aa3/AA−, and the rating agencies also weigh debt levels and shareholder payouts.
+
+## Power BI report
+
+Open [`powerbi/SCA.pbip`](powerbi) in Power BI Desktop and click **Refresh**. The data is stored in the model files, so there is no path or login to set up.
+
+| Page | Question it answers |
+|---|---|
+| Summary | Can P&G afford its plan, and how should new projects be paid for? |
+| Performance | What drove sales and gross margin, and how did results compare with guidance? |
+| Plan | How do segments and cash develop to FY2031, and what must the rest of FY2027 deliver? |
+| Capital allocation | Which hypothetical projects get funded under each method? NPV is recalculated in DAX from the cash flows when the discount rate changes |
+| Risk and treasury | How often is the debt limit passed, and what do the stress cases do to EPS, leverage and liquidity? |
+| Model checks | Do eleven key figures agree between Python and DAX? |
+
+The project is generated by [`sca/powerbi`](sca/powerbi) as text: the model in TMDL and the report in PBIR. Tests check that every field and measure used exists, that visuals fit the page without overlapping, and that the files match the pipeline.

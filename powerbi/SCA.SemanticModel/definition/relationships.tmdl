@@ -1,0 +1,67 @@
+relationship 1b8ea0a5-56ce-535c-999b-9aa1327dffe3
+	fromColumn: 'Group Financials'.'Fiscal year'
+	toColumn: 'Fiscal Year'.'Fiscal year'
+
+relationship 2f5c094b-cf34-574b-bd12-32d0719550c2
+	fromColumn: 'Segment Financials'.'Fiscal year'
+	toColumn: 'Fiscal Year'.'Fiscal year'
+
+relationship fb57f58b-c17c-5a03-97a9-058ab5cf3b94
+	fromColumn: 'Segment Financials'.Segment
+	toColumn: Segment.Segment
+
+relationship dfe744ee-b7ee-504f-a655-596df6dd2b7f
+	fromColumn: 'Sales Bridge'.'Fiscal year'
+	toColumn: 'Fiscal Year'.'Fiscal year'
+
+relationship 1943489c-e010-5846-a127-a3e271cb5d59
+	fromColumn: 'Sales Bridge'.Segment
+	toColumn: Segment.Segment
+
+relationship 726f346a-dd37-5819-97c4-1075ebb1526a
+	fromColumn: 'Margin Bridge'.'Fiscal year'
+	toColumn: 'Fiscal Year'.'Fiscal year'
+
+relationship dd0ebf10-9da2-58cb-bd23-93478323a192
+	fromColumn: 'Sales Variance'.'Fiscal year'
+	toColumn: 'Fiscal Year'.'Fiscal year'
+
+relationship bb4502fa-a38a-514d-8346-2112077e1b05
+	fromColumn: Guidance.'Fiscal year'
+	toColumn: 'Fiscal Year'.'Fiscal year'
+
+relationship 0af95414-be89-52db-9173-2ebe17ed712e
+	fromColumn: Projects.Segment
+	toColumn: Segment.Segment
+
+relationship dbabe67b-1afa-5341-b6ea-e9eaf9010e97
+	fromColumn: 'Project Cash Flows'.'Project ID'
+	toColumn: Projects.'Project ID'
+
+relationship 5d4ee01c-4c60-56b9-8087-fa305bbdb08c
+	fromColumn: 'Funded Projects'.'Project ID'
+	toColumn: Projects.'Project ID'
+
+relationship d868086e-8319-5a1d-a77a-695d5787e7c7
+	fromColumn: 'Funded Projects'.'Selection method'
+	toColumn: 'Selection Method'.'Selection method'
+
+relationship 433c5ea0-9498-5d31-9279-c3a5ffe444c0
+	fromColumn: 'Simulated Range'.'Fiscal year'
+	toColumn: 'Fiscal Year'.'Fiscal year'
+
+relationship c1acecbb-c64b-5e3d-adc7-ec8cf5058808
+	fromColumn: 'Simulated Range'.Funding
+	toColumn: Funding.Funding
+
+relationship b8c40640-a2ce-5789-8215-b729ac4df639
+	fromColumn: 'Limit Breach'.'Fiscal year'
+	toColumn: 'Fiscal Year'.'Fiscal year'
+
+relationship f26cbf8c-e38e-5012-ba8d-27d176fd8174
+	fromColumn: 'Limit Breach'.Funding
+	toColumn: Funding.Funding
+
+relationship b38b1c20-005d-5d31-b1b3-f270b23c693d
+	fromColumn: Refinancing.'Fiscal year'
+	toColumn: 'Fiscal Year'.'Fiscal year'

@@ -1,0 +1,25 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/1.4.0/schema.json",
+  "name": "p4_capital",
+  "displayName": "Capital allocation",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "visualInteractions": [
+    {
+      "source": "method",
+      "target": "methods",
+      "type": "NoFilter"
+    },
+    {
+      "source": "method",
+      "target": "sensitivity",
+      "type": "NoFilter"
+    },
+    {
+      "source": "rate",
+      "target": "sensitivity",
+      "type": "NoFilter"
+    }
+  ]
+}

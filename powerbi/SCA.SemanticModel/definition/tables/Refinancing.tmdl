@@ -1,0 +1,41 @@
+/// Long-term debt falling due and the extra yearly interest from replacing it at today's rate.
+table Refinancing
+	lineageTag: 3122f973-6432-5995-9b62-40a1a59b5b00
+
+	column 'Fiscal year'
+		dataType: int64
+		formatString: 0
+		lineageTag: 3e8d331c-b5b2-56aa-94c7-31b513380a20
+		summarizeBy: none
+		sourceColumn: Fiscal year
+
+	column 'Debt maturing'
+		dataType: double
+		formatString: #,0
+		lineageTag: 8776d01b-5c17-54d2-bba3-bda3309be547
+		summarizeBy: none
+		sourceColumn: Debt maturing
+
+	column 'Extra interest'
+		dataType: double
+		formatString: #,0
+		lineageTag: 55ec2e32-a9db-50a9-8cbe-e54f1b820f90
+		summarizeBy: none
+		sourceColumn: Extra interest
+
+	partition Refinancing = m
+		mode: import
+		source =
+				let
+				    Source = #table(
+				        type table [#"Fiscal year" = Int64.Type, #"Debt maturing" = number, #"Extra interest" = number],
+				        {
+				            {2027, 6457, 78.1297},
+				            {2028, 2123, 181.9477},
+				            {2029, 1993, 231.7513},
+				            {2030, 3939, 303.5285},
+				            {2031, 2275, 378.7179}
+				        }
+				    )
+				in
+				    Source

@@ -1,0 +1,78 @@
+/// FY2027 after one quarter: what the other three must deliver to reach the plan.
+table 'Year To Date'
+	lineageTag: d9cba191-c175-50a3-9390-2da34a9ea921
+
+	column 'Reported unit'
+		dataType: string
+		lineageTag: 4582b48f-6650-5ed7-8c2f-ed8966a8faa4
+		summarizeBy: none
+		sourceColumn: Reported unit
+		sortByColumn: 'Unit order'
+
+	column 'Unit order'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 316e1cac-6f55-5f53-9cbf-6fa6203059fc
+		summarizeBy: none
+		sourceColumn: Unit order
+
+	column 'Plan sales growth, %'
+		dataType: double
+		formatString: 0.0
+		lineageTag: 78aaec2f-789c-5415-bd49-2b49e17b1237
+		summarizeBy: none
+		sourceColumn: Plan sales growth, %
+
+	column 'Q1 sales growth, %'
+		dataType: double
+		formatString: 0.0
+		lineageTag: a3cfae47-2e54-504b-97f5-7d8a39b51b75
+		summarizeBy: none
+		sourceColumn: Q1 sales growth, %
+
+	column 'Growth still needed, %'
+		dataType: double
+		formatString: 0.0
+		lineageTag: 1a5a263f-77c1-524d-83e6-6fefbfaebfd4
+		summarizeBy: none
+		sourceColumn: Growth still needed, %
+
+	column 'Q1 pre-tax margin, %'
+		dataType: double
+		formatString: 0.0
+		lineageTag: 1572f3db-c83c-5b6f-9b2f-10a964f2434c
+		summarizeBy: none
+		sourceColumn: Q1 pre-tax margin, %
+
+	column 'Margin still needed, %'
+		dataType: double
+		formatString: 0.0
+		lineageTag: 351e542b-990a-5b82-8d8a-094ab45495f1
+		summarizeBy: none
+		sourceColumn: Margin still needed, %
+
+	column 'Same months last year, %'
+		dataType: double
+		formatString: 0.0
+		lineageTag: 4a19068f-4d99-5c29-a74c-6140105013f5
+		summarizeBy: none
+		sourceColumn: Same months last year, %
+
+	partition 'Year To Date' = m
+		mode: import
+		source =
+				let
+				    Source = #table(
+				        type table [#"Reported unit" = text, #"Unit order" = Int64.Type, #"Plan sales growth, %" = number, #"Q1 sales growth, %" = number, #"Growth still needed, %" = number, #"Q1 pre-tax margin, %" = number, #"Margin still needed, %" = number, #"Same months last year, %" = number],
+				        {
+				            {"Baby, Feminine & Family Care", 1, 1.02213251, 2.9201315, 0.37771013, 26.11800075, 24.90738171, 24.28102429},
+				            {"Beauty", 2, 2.14046572, 6.44460536, 0.63945136, 25.8276644, 20.15011954, 19.70538721},
+				            {"Fabric & Home + Corporate", 3, 2.32258114, 3.75855632, 1.82520807, 22.14225741, 20.14476771, 20.24312441},
+				            {"Grooming", 4, 1.15440848, 3.96257567, 0.15412622, 32.76866067, 26.81208418, 27.07312292},
+				            {"Health Care", 5, 9.92412154, 3.04347826, 12.32295993, 31.01265823, 23.59168568, 24.10134257},
+				            {"Group", 6, 2.97929979, 3.9756991, 2.63425539, 25.87643925, 22.29545787, 22.1857839}
+				        }
+				    )
+				in
+				    Source

@@ -1,0 +1,52 @@
+/// P&G fiscal years end on 30 June. FY2016-FY2026 are reported, FY2027-FY2031 are the plan.
+table 'Fiscal Year'
+	lineageTag: dde90d40-b0ff-5a39-af13-74b834592c46
+
+	column 'Fiscal year'
+		dataType: int64
+		isKey
+		formatString: 0
+		lineageTag: 0803b607-adcc-50aa-b2b9-3fea7a176498
+		summarizeBy: none
+		sourceColumn: Fiscal year
+
+	column Year
+		dataType: string
+		lineageTag: 8ad94cd9-9078-5c09-aa33-c7f0df014678
+		summarizeBy: none
+		sourceColumn: Year
+		sortByColumn: 'Fiscal year'
+
+	column Period
+		dataType: string
+		lineageTag: e927f563-2c07-52a4-a677-d21416a2fb2e
+		summarizeBy: none
+		sourceColumn: Period
+
+	partition 'Fiscal Year' = m
+		mode: import
+		source =
+				let
+				    Source = #table(
+				        type table [#"Fiscal year" = Int64.Type, #"Year" = text, #"Period" = text],
+				        {
+				            {2016, "FY2016", "Actual"},
+				            {2017, "FY2017", "Actual"},
+				            {2018, "FY2018", "Actual"},
+				            {2019, "FY2019", "Actual"},
+				            {2020, "FY2020", "Actual"},
+				            {2021, "FY2021", "Actual"},
+				            {2022, "FY2022", "Actual"},
+				            {2023, "FY2023", "Actual"},
+				            {2024, "FY2024", "Actual"},
+				            {2025, "FY2025", "Actual"},
+				            {2026, "FY2026", "Actual"},
+				            {2027, "FY2027", "Plan"},
+				            {2028, "FY2028", "Plan"},
+				            {2029, "FY2029", "Plan"},
+				            {2030, "FY2030", "Plan"},
+				            {2031, "FY2031", "Plan"}
+				        }
+				    )
+				in
+				    Source

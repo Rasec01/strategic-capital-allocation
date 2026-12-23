@@ -249,6 +249,13 @@ def risk() -> None:
     show_("Paying for the bolt-ons", mix)
 
 
+def powerbi() -> None:
+    """Step 6: write the Power BI project from the processed tables."""
+    from .powerbi.build import write_project
+
+    print(f"open in Power BI Desktop: {write_project()}")
+
+
 def show() -> None:
     pd.set_option("display.width", 200)
     b = pd.read_csv(PROCESSED_DIR / "budget_vs_actual.csv")
@@ -264,9 +271,9 @@ def _git() -> str | None:
 
 def main(argv=None) -> None:
     ap = argparse.ArgumentParser(prog="sca")
-    ap.add_argument("cmd", choices=["download", "build", "show", "plan", "perform", "allocate", "risk"])
+    ap.add_argument("cmd", choices=["download", "build", "show", "plan", "perform", "allocate", "risk", "powerbi"])
     a = ap.parse_args(argv)
-    {"download": download, "build": build, "show": show, "plan": plan, "perform": perform, "allocate": allocate, "risk": risk}[a.cmd]()
+    {"download": download, "build": build, "show": show, "plan": plan, "perform": perform, "allocate": allocate, "risk": risk, "powerbi": powerbi}[a.cmd]()
 
 
 if __name__ == "__main__":

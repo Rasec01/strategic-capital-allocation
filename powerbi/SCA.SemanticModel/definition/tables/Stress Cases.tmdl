@@ -1,0 +1,67 @@
+/// Deterministic cases. Liquidity is over 12 months with debt markets closed.
+table 'Stress Cases'
+	lineageTag: 2b0c40ef-f7b4-5225-a523-a50718f95a0d
+
+	column 'Stress case'
+		dataType: string
+		lineageTag: 58b67548-6ae7-585b-a889-fb3a29cd79f1
+		summarizeBy: none
+		sourceColumn: Stress case
+		sortByColumn: 'Case order'
+
+	column 'Case order'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 71768ac7-dd0f-5599-a99f-e9f3b750702c
+		summarizeBy: none
+		sourceColumn: Case order
+
+	column Response
+		dataType: string
+		lineageTag: 32219374-e9ed-52d1-94b0-ada0386658dc
+		summarizeBy: none
+		sourceColumn: Response
+
+	column 'EPS FY2027'
+		dataType: double
+		formatString: 0.00
+		lineageTag: b11488a8-b06d-5d8a-b530-ef7b027161a7
+		summarizeBy: none
+		sourceColumn: EPS FY2027
+
+	column 'Peak leverage'
+		dataType: double
+		formatString: 0.00
+		lineageTag: 92c9eb7d-1cac-5849-8cf3-8bbc149a585e
+		summarizeBy: none
+		sourceColumn: Peak leverage
+
+	column 'Liquidity surplus'
+		dataType: double
+		formatString: #,0
+		lineageTag: f7b0cf4c-95cd-5a4f-aab1-d6f74c7ba1a7
+		summarizeBy: none
+		sourceColumn: Liquidity surplus
+
+	partition 'Stress Cases' = m
+		mode: import
+		source =
+				let
+				    Source = #table(
+				        type table [#"Stress case" = text, #"Case order" = Int64.Type, #"Response" = text, #"EPS FY2027" = number, #"Peak leverage" = number, #"Liquidity surplus" = number],
+				        {
+				            {"Plan", 1, "Buybacks as planned", 6.78122406, 1.16148859, 2383.67850811},
+				            {"Plan", 1, "Buybacks suspended FY2027-FY2028", 6.74099084, 0.96263731, 7383.67850811},
+				            {"Input costs, as FY2022", 2, "Buybacks as planned", 6.29351101, 1.28811882, 1201.99514542},
+				            {"Input costs, as FY2022", 2, "Buybacks suspended FY2027-FY2028", 6.2561714, 1.07637945, 6201.99514542},
+				            {"Strong dollar, as FY2023", 3, "Buybacks as planned", 6.29140995, 1.35132695, 1172.69961387},
+				            {"Strong dollar, as FY2023", 3, "Buybacks suspended FY2027-FY2028", 6.25408281, 1.08421098, 6172.69961387},
+				            {"Price war (hypothetical)", 4, "Buybacks as planned", 5.79225549, 1.99777232, -38.0323191},
+				            {"Price war (hypothetical)", 4, "Buybacks suspended FY2027-FY2028", 5.75788985, 1.5452739, 4961.9676809},
+				            {"All three together", 5, "Buybacks as planned", 4.89967029, 2.51916104, -2224.88808094},
+				            {"All three together", 5, "Buybacks suspended FY2027-FY2028", 4.87060038, 2.03191456, 2775.11191906}
+				        }
+				    )
+				in
+				    Source

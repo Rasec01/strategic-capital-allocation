@@ -1,0 +1,452 @@
+/// All DAX measures, grouped in display folders.
+table _Measures
+	lineageTag: 882906b9-f9bc-5dac-b7f6-a547a2a14d1e
+
+	/// Net sales, $ million.
+	measure 'Net sales' = SUM('Group Financials'[Net sales])
+		formatString: #,0
+		displayFolder: Group
+		lineageTag: 5975838c-d0cc-5090-b69a-2b5997daefb9
+
+	/// Net sales in reported years.
+	measure 'Net sales, reported' = CALCULATE([Net sales], KEEPFILTERS('Fiscal Year'[Period] = "Actual"))
+		formatString: #,0
+		displayFolder: Group
+		lineageTag: 4b36e3de-daca-508a-a24d-08614ac4fe58
+
+	/// Net sales in plan years.
+	measure 'Net sales, plan' = CALCULATE([Net sales], KEEPFILTERS('Fiscal Year'[Period] = "Plan"))
+		formatString: #,0
+		displayFolder: Group
+		lineageTag: b60e0863-a034-54b6-b533-2006ebc7fff1
+
+	/// Change in net sales on the year before.
+	measure 'Sales growth' =
+			VAR _PriorYear = MAX('Fiscal Year'[Fiscal year]) - 1
+			VAR _PriorSales = CALCULATE([Net sales], REMOVEFILTERS('Fiscal Year'), 'Fiscal Year'[Fiscal year] = _PriorYear)
+			RETURN DIVIDE([Net sales] - _PriorSales, _PriorSales)
+		formatString: 0.0%
+		displayFolder: Group
+		lineageTag: fd92c4aa-9f0d-55b0-bd9b-0186684ca7b9
+
+	/// Pre-tax income as a share of net sales.
+	measure 'Pre-tax margin' = DIVIDE(SUM('Group Financials'[Pre-tax income]), [Net sales])
+		formatString: 0.0%
+		displayFolder: Group
+		lineageTag: 48c8eefb-b25e-5a23-84b4-2b19536f1f7f
+
+	/// Diluted earnings per share for one fiscal year.
+	measure 'Diluted EPS' = IF(HASONEVALUE('Fiscal Year'[Fiscal year]), SUM('Group Financials'[Diluted EPS]))
+		formatString: \$0.00
+		displayFolder: Group
+		lineageTag: 668b44d7-addf-58d7-b566-a60dd1ce63d7
+
+	/// Diluted EPS in reported years.
+	measure 'EPS, reported' = CALCULATE([Diluted EPS], KEEPFILTERS('Fiscal Year'[Period] = "Actual"))
+		formatString: \$0.00
+		displayFolder: Group
+		lineageTag: bed939ca-ad8b-5e18-96f9-471540e48741
+
+	/// Diluted EPS in plan years.
+	measure 'EPS, plan' = CALCULATE([Diluted EPS], KEEPFILTERS('Fiscal Year'[Period] = "Plan"))
+		formatString: \$0.00
+		displayFolder: Group
+		lineageTag: 782209a4-f9e8-5de3-af9e-9afec28ad736
+
+	/// Operating cash flow less capital spending, $ million.
+	measure 'Free cash flow' = SUM('Group Financials'[Free cash flow])
+		formatString: #,0
+		displayFolder: Group
+		lineageTag: d0cea286-bd11-5544-ab98-9933ac318633
+
+	/// Cash paid to shareholders, $ million.
+	measure 'Dividends and buybacks' = SUM('Group Financials'[Dividends]) + SUM('Group Financials'[Buybacks])
+		formatString: #,0
+		displayFolder: Group
+		lineageTag: 47315ef3-4b12-5d0e-a511-58e0171a0969
+
+	/// Net debt / EBITDA. EBITDA is pre-tax income plus net interest plus depreciation and amortisation.
+	measure Leverage = IF(HASONEVALUE('Fiscal Year'[Fiscal year]), DIVIDE(SUM('Group Financials'[Net debt]), SUM('Group Financials'[EBITDA])))
+		formatString: 0.00\x
+		displayFolder: Group
+		lineageTag: 8dee305a-7b86-573d-ac36-7ccad88b2b91
+
+	/// Net sales by segment, $ million.
+	measure 'Segment sales' = SUM('Segment Financials'[Sales])
+		formatString: #,0
+		displayFolder: Segments
+		lineageTag: db692ac2-a74a-5392-be59-89dbd1e0e02e
+
+	/// Change in segment sales on the year before.
+	measure 'Segment sales growth' =
+			VAR _PriorYear = MAX('Fiscal Year'[Fiscal year]) - 1
+			VAR _PriorSales = CALCULATE([Segment sales], REMOVEFILTERS('Fiscal Year'), 'Fiscal Year'[Fiscal year] = _PriorYear)
+			RETURN DIVIDE([Segment sales] - _PriorSales, _PriorSales)
+		formatString: 0.0%
+		displayFolder: Segments
+		lineageTag: 9e1edfc2-0cc8-5b18-9fdb-3fd9a12e29f4
+
+	/// Segment pre-tax income as a share of segment sales.
+	measure 'Segment pre-tax margin' = DIVIDE(SUM('Segment Financials'[Segment pre-tax income]), [Segment sales])
+		formatString: 0.0%
+		displayFolder: Segments
+		lineageTag: 79f96a2b-5636-55b7-8dfd-19357537b549
+
+	/// Segment sales growth in FY2027.
+	measure 'Growth FY2027' = CALCULATE([Segment sales growth], 'Fiscal Year'[Fiscal year] = 2027)
+		formatString: 0.0%
+		displayFolder: Segments
+		lineageTag: 816c3e7b-e08d-537b-84d4-3b04cf49673d
+
+	/// Segment sales growth in FY2028.
+	measure 'Growth FY2028' = CALCULATE([Segment sales growth], 'Fiscal Year'[Fiscal year] = 2028)
+		formatString: 0.0%
+		displayFolder: Segments
+		lineageTag: cf49cc88-94ca-5482-a277-74f7d9f1e635
+
+	/// Segment sales growth in FY2029.
+	measure 'Growth FY2029' = CALCULATE([Segment sales growth], 'Fiscal Year'[Fiscal year] = 2029)
+		formatString: 0.0%
+		displayFolder: Segments
+		lineageTag: 4dec1227-48da-5053-a62b-bd942fcb00d3
+
+	/// Segment sales growth in FY2030.
+	measure 'Growth FY2030' = CALCULATE([Segment sales growth], 'Fiscal Year'[Fiscal year] = 2030)
+		formatString: 0.0%
+		displayFolder: Segments
+		lineageTag: da2c8a3f-974b-50c9-88b4-180c345ff376
+
+	/// Segment sales growth in FY2031.
+	measure 'Growth FY2031' = CALCULATE([Segment sales growth], 'Fiscal Year'[Fiscal year] = 2031)
+		formatString: 0.0%
+		displayFolder: Segments
+		lineageTag: fdb8cf7d-6667-563b-9fed-7237b4242e04
+
+	/// Change in net sales by driver, $ million.
+	measure 'Sales change' = SUM('Sales Bridge'[Change in sales])
+		formatString: +#,0;-#,0;0
+		displayFolder: Performance
+		lineageTag: 1976cc1e-1ecb-5956-b1e6-be4f56354f63
+
+	/// Change in gross margin by driver, basis points.
+	measure 'Gross margin change' = SUM('Margin Bridge'[Change in basis points])
+		formatString: +0;-0;0
+		displayFolder: Performance
+		lineageTag: 52174170-a1eb-57b6-954f-a22f84ed7b3b
+
+	/// Net sales less the midpoint of the first guidance, $ million.
+	measure 'Sales against budget' = SUM('Sales Variance'[Variance])
+		formatString: +#,0;-#,0;0
+		displayFolder: Performance
+		lineageTag: 5e27a153-5c06-5ec4-86d2-16949bd8f4a9
+
+	/// WACC plus the change chosen in the slicer.
+	measure 'Discount rate' = 0.0832 + SELECTEDVALUE('Discount Rate'[WACC change], 0)
+		formatString: 0.00%
+		displayFolder: Capital
+		lineageTag: c2a46c29-0c2f-5132-81c4-67800a9e5d08
+
+	/// NPV at the project's own start year, $ million, recalculated from the cash flows.
+	measure 'Project NPV' =
+			VAR Rate = [Discount rate]
+			RETURN
+			    SUMX(
+			        'Project Cash Flows',
+			        ('Project Cash Flows'[Cash flow] + DIVIDE('Project Cash Flows'[Perpetuity cash flow], Rate - 0.025))
+			            / (1 + Rate) ^ 'Project Cash Flows'[Project year]
+			    )
+		formatString: #,0
+		displayFolder: Capital
+		lineageTag: 26e0d0de-ab5a-5f50-bb88-c1eacd2f31d9
+
+	/// NPV of the funded projects discounted to FY2027, $ million. Shows the optimiser when no method is chosen.
+	measure 'Funded NPV' =
+			VAR Rate = [Discount rate]
+			VAR Method = SELECTEDVALUE('Selection Method'[Selection method], "Optimiser")
+			RETURN
+			    SUMX(
+			        CALCULATETABLE('Funded Projects', 'Selection Method'[Selection method] = Method),
+			        VAR ThisProject = 'Funded Projects'[Project ID]
+			        VAR ThisStart = 'Funded Projects'[Start year]
+			        RETURN
+			            CALCULATE([Project NPV], REMOVEFILTERS('Selection Method'), 'Projects'[Project ID] = ThisProject)
+			                / (1 + Rate) ^ (ThisStart - 2027)
+			    )
+		formatString: #,0
+		displayFolder: Capital
+		lineageTag: 6e7e3c4b-1153-5f4b-89fc-675abbb18371
+
+	/// Total spending on the funded projects, $ million.
+	measure 'Funded investment' =
+			VAR Method = SELECTEDVALUE('Selection Method'[Selection method], "Optimiser")
+			RETURN
+			    SUMX(
+			        CALCULATETABLE('Funded Projects', 'Selection Method'[Selection method] = Method),
+			        RELATED('Projects'[Investment])
+			    )
+		formatString: #,0
+		displayFolder: Capital
+		lineageTag: 82a477b2-8652-5821-a124-d9e0dbb93de5
+
+	/// Funded NPV in $ billion, for cards.
+	measure 'Funded NPV, $bn' = [Funded NPV] / 1000
+		formatString: \$0.00\b\n
+		displayFolder: Capital
+		lineageTag: 960bf626-ca6c-5cb9-b426-d1e7cdbe8853
+
+	/// Funded investment in $ billion, for cards.
+	measure 'Funded investment, $bn' = [Funded investment] / 1000
+		formatString: \$0.00\b\n
+		displayFolder: Capital
+		lineageTag: 17277fda-cdca-5ff1-a6f1-f61717d13423
+
+	/// Number of projects the method funds.
+	measure 'Projects funded' =
+			VAR Method = SELECTEDVALUE('Selection Method'[Selection method], "Optimiser")
+			RETURN CALCULATE(COUNTROWS('Funded Projects'), 'Selection Method'[Selection method] = Method)
+		formatString: 0
+		displayFolder: Capital
+		lineageTag: 75387706-075c-5625-bbb3-49af8e463873
+
+	/// Year the project starts, or 'Not funded'.
+	measure Start =
+			VAR Method = SELECTEDVALUE('Selection Method'[Selection method], "Optimiser")
+			VAR FirstYear = CALCULATE(MIN('Funded Projects'[Start year]), 'Selection Method'[Selection method] = Method)
+			RETURN IF(HASONEVALUE('Projects'[Project ID]), IF(ISBLANK(FirstYear), "Not funded", "FY" & FirstYear))
+		displayFolder: Capital
+		lineageTag: 45d841d1-3b48-5077-ada3-6dea66601d6b
+
+	/// Project investment, $ million.
+	measure Investment = SUM('Projects'[Investment])
+		formatString: #,0
+		displayFolder: Capital
+		lineageTag: 098712d2-0cc0-5071-b16f-2df5a9522bdb
+
+	/// Internal rate of return of one project.
+	measure IRR = IF(HASONEVALUE('Projects'[Project ID]), MAX('Projects'[IRR]))
+		formatString: 0.0%
+		displayFolder: Capital
+		lineageTag: 0f5e40ef-98da-54d7-97a5-c7b9febbd5fc
+
+	/// Present value of cash inflows per $ invested, one project.
+	measure 'Profitability index' = IF(HASONEVALUE('Projects'[Project ID]), MAX('Projects'[Profitability index]))
+		formatString: 0.00
+		displayFolder: Capital
+		lineageTag: a330661e-3159-5404-8981-2e7bfdd2daf2
+
+	/// Change in the best portfolio's NPV, $ million.
+	measure 'Effect on NPV' = SUM('Sensitivity'[Change in NPV])
+		formatString: +#,0;-#,0;0
+		displayFolder: Capital
+		lineageTag: 7136324d-5fa8-514a-93e4-aa26706d25f1
+
+	/// 5th percentile of net debt / EBITDA.
+	measure 'Leverage P5' = CALCULATE(AVERAGE('Simulated Range'[P5]), 'Simulated Range'[Simulated metric] = "Net debt / EBITDA")
+		formatString: 0.00\x
+		displayFolder: Risk
+		lineageTag: ed1a5957-f35f-570a-a0de-6a80ee89af71
+
+	/// 25th percentile of net debt / EBITDA.
+	measure 'Leverage P25' = CALCULATE(AVERAGE('Simulated Range'[P25]), 'Simulated Range'[Simulated metric] = "Net debt / EBITDA")
+		formatString: 0.00\x
+		displayFolder: Risk
+		lineageTag: 44478750-e4e6-509f-a8ee-3f9aa21217a5
+
+	/// 50th percentile of net debt / EBITDA.
+	measure 'Leverage P50' = CALCULATE(AVERAGE('Simulated Range'[P50]), 'Simulated Range'[Simulated metric] = "Net debt / EBITDA")
+		formatString: 0.00\x
+		displayFolder: Risk
+		lineageTag: a97854b4-357c-5b6f-b83d-b1387db5cb20
+
+	/// 75th percentile of net debt / EBITDA.
+	measure 'Leverage P75' = CALCULATE(AVERAGE('Simulated Range'[P75]), 'Simulated Range'[Simulated metric] = "Net debt / EBITDA")
+		formatString: 0.00\x
+		displayFolder: Risk
+		lineageTag: aa975e2b-4256-559a-84ed-ad29a3de4dd1
+
+	/// 95th percentile of net debt / EBITDA.
+	measure 'Leverage P95' = CALCULATE(AVERAGE('Simulated Range'[P95]), 'Simulated Range'[Simulated metric] = "Net debt / EBITDA")
+		formatString: 0.00\x
+		displayFolder: Risk
+		lineageTag: db0e6a85-1e04-5799-a180-c7ad30d2342d
+
+	/// Policy limit used in the optimisation (assumption).
+	measure 'Leverage limit' = IF(NOT ISBLANK([Leverage P50]), 1.25)
+		formatString: 0.00\x
+		displayFolder: Risk
+		lineageTag: 79ba3208-dc8a-55cf-a005-861184900ae7
+
+	/// 5th percentile of diluted EPS.
+	measure 'EPS P5' = CALCULATE(AVERAGE('Simulated Range'[P5]), 'Simulated Range'[Simulated metric] = "Earnings per share, $")
+		formatString: \$0.00
+		displayFolder: Risk
+		lineageTag: 7fbb292c-186a-505c-bba6-bb77480561a5
+
+	/// 50th percentile of diluted EPS.
+	measure 'EPS P50' = CALCULATE(AVERAGE('Simulated Range'[P50]), 'Simulated Range'[Simulated metric] = "Earnings per share, $")
+		formatString: \$0.00
+		displayFolder: Risk
+		lineageTag: e0412526-ff55-5e4e-a2ff-c0a012210cd9
+
+	/// 95th percentile of diluted EPS.
+	measure 'EPS P95' = CALCULATE(AVERAGE('Simulated Range'[P95]), 'Simulated Range'[Simulated metric] = "Earnings per share, $")
+		formatString: \$0.00
+		displayFolder: Risk
+		lineageTag: 069f753c-a4b9-53ba-9504-d110bb5c688d
+
+	/// Share of simulated paths in which net debt / EBITDA passes 1.25x.
+	measure 'Chance of passing the limit' = AVERAGE('Limit Breach'[Above 1.25x])
+		formatString: 0%
+		displayFolder: Risk
+		lineageTag: ca2f3e24-d4ed-5af6-bf47-9e24f9aac062
+
+	/// FY2027 diluted EPS in the stress case.
+	measure 'Stress EPS' = AVERAGE('Stress Cases'[EPS FY2027])
+		formatString: \$0.00
+		displayFolder: Risk
+		lineageTag: ebde1c1f-cc13-5b07-9642-0c2a5d013615
+
+	/// Highest net debt / EBITDA in FY2027-FY2031.
+	measure 'Peak leverage' = AVERAGE('Stress Cases'[Peak leverage])
+		formatString: 0.00\x
+		displayFolder: Risk
+		lineageTag: 79dd53d0-2ce4-5a3b-a4bf-d6f34ef66fc8
+
+	/// FY2027 diluted EPS with buybacks as planned.
+	measure 'EPS, buybacks as planned' = CALCULATE([Stress EPS], 'Stress Cases'[Response] = "Buybacks as planned")
+		formatString: \$0.00
+		displayFolder: Risk
+		lineageTag: ecca85cf-f4b2-59c0-9477-361ceb9d2d16
+
+	/// Peak leverage with buybacks as planned.
+	measure 'Peak leverage, buybacks as planned' = CALCULATE([Peak leverage], 'Stress Cases'[Response] = "Buybacks as planned")
+		formatString: 0.00\x
+		displayFolder: Risk
+		lineageTag: 71c1c766-7962-565a-9c49-4cd9fc0c50fe
+
+	/// Peak leverage with buybacks suspended in FY2027 and FY2028.
+	measure 'Peak leverage, buybacks suspended' = CALCULATE([Peak leverage], 'Stress Cases'[Response] = "Buybacks suspended FY2027-FY2028")
+		formatString: 0.00\x
+		displayFolder: Risk
+		lineageTag: ed606d5e-0e55-5b34-9dbb-418051d5717d
+
+	/// Cash, free cash flow and credit lines less all needs over 12 months with markets closed, $ million.
+	measure 'Liquidity surplus' = AVERAGE('Stress Cases'[Liquidity surplus])
+		formatString: #,0;-#,0
+		displayFolder: Risk
+		lineageTag: 0a992cc2-beb6-5afd-baaf-0b7c30dbc569
+
+	/// Long-term debt falling due, $ million.
+	measure 'Debt maturing' = SUM('Refinancing'[Debt maturing])
+		formatString: #,0
+		displayFolder: Risk
+		lineageTag: a9f5656d-beb6-5ea9-b24c-bb800a451318
+
+	/// Extra yearly interest from refinancing at today's rate, $ million.
+	measure 'Extra interest' = SUM('Refinancing'[Extra interest])
+		formatString: #,0
+		displayFolder: Risk
+		lineageTag: cf8717ae-c2fb-5f90-b9c0-7f99988874f4
+
+	/// Reported net sales, $ billion.
+	measure 'FY2026 net sales' = CALCULATE([Net sales], 'Fiscal Year'[Fiscal year] = 2026) / 1000
+		formatString: \$#,0.0\b\n
+		displayFolder: Headlines
+		lineageTag: 2e72d943-e912-564e-999b-57de51fd9b9e
+
+	/// Diluted EPS in the base plan.
+	measure 'FY2027 plan EPS' = CALCULATE([Diluted EPS], 'Fiscal Year'[Fiscal year] = 2027)
+		formatString: \$0.00
+		displayFolder: Headlines
+		lineageTag: da4a27f8-c28f-591a-888a-828087505822
+
+	/// Net debt / EBITDA in the base plan.
+	measure 'FY2027 plan leverage' = CALCULATE([Leverage], 'Fiscal Year'[Fiscal year] = 2027)
+		formatString: 0.00\x
+		displayFolder: Headlines
+		lineageTag: fb0e267d-ed31-53ed-9781-b31e098c1085
+
+	/// Optimiser's portfolio at the base WACC, $ billion. Hypothetical projects.
+	measure 'Project portfolio NPV' = CALCULATE([Funded NPV], 'Selection Method'[Selection method] = "Optimiser", REMOVEFILTERS('Discount Rate')) / 1000
+		formatString: \$#,0.0\b\n
+		displayFolder: Headlines
+		lineageTag: 098af553-77ab-5085-97bb-7e5293f8daf1
+
+	/// Chance that net debt / EBITDA passes 1.25x if the projects are funded with debt.
+	measure 'FY2027 chance over limit' = CALCULATE([Chance of passing the limit], 'Fiscal Year'[Fiscal year] = 2027, 'Funding'[Funding] = "Projects, new debt")
+		formatString: 0%
+		displayFolder: Headlines
+		lineageTag: b667ef89-d5f4-500d-9651-abb09219a1cd
+
+	/// 12-month surplus with debt markets closed, $ billion.
+	measure 'Liquidity surplus, plan' = CALCULATE([Liquidity surplus], 'Stress Cases'[Stress case] = "Plan", 'Stress Cases'[Response] = "Buybacks as planned") / 1000
+		formatString: \$#,0.0\b\n
+		displayFolder: Headlines
+		lineageTag: 70ff7055-fa10-59c1-a475-d070b84131c5
+
+	/// Figure computed by the Python pipeline.
+	measure 'Python result' = SUM('Model Checks'[Python])
+		formatString: #,0.00
+		displayFolder: Checks
+		lineageTag: ec5b8155-dadf-597e-872f-f8de6eade39e
+
+	/// The same figure computed by this model.
+	measure 'DAX result' =
+			SWITCH(
+			    SELECTEDVALUE('Model Checks'[Check order]),
+			    1, CALCULATE([Net sales], 'Fiscal Year'[Fiscal year] = 2026),
+			    2, CALCULATE([Segment sales], 'Fiscal Year'[Fiscal year] = 2031),
+			    3, CALCULATE([Sales change], 'Fiscal Year'[Fiscal year] = 2026),
+			    4, CALCULATE([Gross margin change], 'Fiscal Year'[Fiscal year] = 2026),
+			    5, CALCULATE([Sales against budget], 'Fiscal Year'[Fiscal year] = 2026),
+			    6, CALCULATE([Project NPV], 'Discount Rate'[WACC change] = 0),
+			    7, CALCULATE([Funded NPV], 'Selection Method'[Selection method] = "Optimiser", 'Discount Rate'[WACC change] = 0),
+			    8, CALCULATE([Funded NPV], 'Selection Method'[Selection method] = "Ranked by IRR", 'Discount Rate'[WACC change] = 0),
+			    9, CALCULATE([Funded NPV], 'Selection Method'[Selection method] = "Optimiser", 'Discount Rate'[WACC change] = 0.01),
+			    10, 100 * [FY2027 chance over limit],
+			    11, 100 * CALCULATE([Segment sales growth], 'Segment'[Segment] = "Health Care", 'Fiscal Year'[Fiscal year] = 2027)
+			)
+		formatString: #,0.00
+		displayFolder: Checks
+		lineageTag: 4b8ed62a-b1a7-5def-b459-0ba5178d128c
+
+	/// DAX less Python.
+	measure Difference = [DAX result] - [Python result]
+		formatString: 0.00
+		displayFolder: Checks
+		lineageTag: 2e5a8197-1973-5f1f-bf91-c78a6356e72d
+
+	/// Match when the two agree to within 0.01.
+	measure Status = IF(HASONEVALUE('Model Checks'[Check order]), IF(ABS([Difference]) < 0.01, "Match", "CHECK"))
+		displayFolder: Checks
+		lineageTag: 2bd99bc8-c04d-5079-b3a6-b241548df17c
+
+	/// Text colour for the status column.
+	measure 'Status colour' = IF([Status] = "Match", "#006c10", "#dc3c3d")
+		displayFolder: Checks
+		lineageTag: 658e1df3-1456-56a8-8515-c12b594d8137
+
+	/// How many checks match.
+	measure 'Checks passed' = COUNTROWS(FILTER(VALUES('Model Checks'[Check order]), [Status] = "Match")) + 0 & " of " & COUNTROWS('Model Checks')
+		displayFolder: Checks
+		lineageTag: 1523e5d5-9ee9-5333-bda9-5784a956804c
+
+	/// Text colour for the result against guidance.
+	measure 'Guidance colour' = IF(SELECTEDVALUE('Guidance'[Guided metric]) = "Capital spending, % of sales", "#191919", SWITCH(SELECTEDVALUE('Guidance'[Result]), "Above range", "#006c10", "Below range", "#dc3c3d", "#191919"))
+		displayFolder: Performance
+		lineageTag: c6fc6caa-6fff-508b-8504-f772b91e486e
+
+	column Placeholder
+		dataType: string
+		isHidden
+		lineageTag: 05f59058-5676-530f-88b5-9d77145150cc
+		summarizeBy: none
+		sourceColumn: Placeholder
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [Placeholder = text], {})
+				in
+				    Source

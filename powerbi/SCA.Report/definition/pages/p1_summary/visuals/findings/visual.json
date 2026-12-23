@@ -1,0 +1,99 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "findings",
+  "position": {
+    "x": 24.0,
+    "y": 470,
+    "z": 5000,
+    "width": 609.0,
+    "height": 226,
+    "tabOrder": 5000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "What the analysis says",
+                    "textStyle": {
+                      "fontSize": "12pt",
+                      "color": "#191919",
+                      "fontFamily": "Segoe UI",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "•  FY2026 sales beat the first budget by $219m only because of currency. Organic growth fell $843m short.",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#191919",
+                      "fontFamily": "Segoe UI"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "•  Margin is the FY2027 risk: Q1 earned 25.9% before tax, and the other quarters need 22.3% against 22.2% a year earlier.",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#191919",
+                      "fontFamily": "Segoe UI"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "•  Choosing projects with an optimiser is worth $171m more NPV than ranking them by IRR, with the same budget.",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#191919",
+                      "fontFamily": "Segoe UI"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "•  Funding them with debt passes the limit in 41% of cases in FY2027. Trimming buybacks instead gives 20%, about the same as the plan alone.",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#191919",
+                      "fontFamily": "Segoe UI"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "•  With debt markets closed for a year, P&G keeps a $2.4bn surplus. A price war removes it unless buybacks stop.",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#191919",
+                      "fontFamily": "Segoe UI"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

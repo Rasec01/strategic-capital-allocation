@@ -1,0 +1,35 @@
+/// How the projects are chosen under the same budget and debt limits.
+table 'Selection Method'
+	lineageTag: b7fc07c1-913b-5c20-9543-114d706928b3
+
+	column 'Selection method'
+		dataType: string
+		isKey
+		lineageTag: e0088e25-92ce-539b-94b6-4e92a47339f7
+		summarizeBy: none
+		sourceColumn: Selection method
+		sortByColumn: 'Method order'
+
+	column 'Method order'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 829f80d2-37a7-578a-a1fb-a412b7c7bf63
+		summarizeBy: none
+		sourceColumn: Method order
+
+	partition 'Selection Method' = m
+		mode: import
+		source =
+				let
+				    Source = #table(
+				        type table [#"Selection method" = text, #"Method order" = Int64.Type],
+				        {
+				            {"Optimiser", 1},
+				            {"Ranked by NPV", 2},
+				            {"Ranked by IRR", 3},
+				            {"Ranked by profitability index", 4}
+				        }
+				    )
+				in
+				    Source

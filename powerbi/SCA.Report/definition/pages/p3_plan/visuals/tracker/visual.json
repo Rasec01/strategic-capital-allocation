@@ -1,0 +1,183 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "tracker",
+  "position": {
+    "x": 578,
+    "y": 398,
+    "z": 4000,
+    "width": 678,
+    "height": 298,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Year To Date"
+                    }
+                  },
+                  "Property": "Reported unit"
+                }
+              },
+              "queryRef": "Year To Date.Reported unit",
+              "nativeQueryRef": "Reported unit"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Year To Date"
+                    }
+                  },
+                  "Property": "Q1 sales growth, %"
+                }
+              },
+              "queryRef": "Year To Date.Q1 sales growth, %",
+              "nativeQueryRef": "Q1 sales growth, %",
+              "displayName": "Q1 growth"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Year To Date"
+                    }
+                  },
+                  "Property": "Growth still needed, %"
+                }
+              },
+              "queryRef": "Year To Date.Growth still needed, %",
+              "nativeQueryRef": "Growth still needed, %",
+              "displayName": "Growth needed"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Year To Date"
+                    }
+                  },
+                  "Property": "Q1 pre-tax margin, %"
+                }
+              },
+              "queryRef": "Year To Date.Q1 pre-tax margin, %",
+              "nativeQueryRef": "Q1 pre-tax margin, %",
+              "displayName": "Q1 margin"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Year To Date"
+                    }
+                  },
+                  "Property": "Margin still needed, %"
+                }
+              },
+              "queryRef": "Year To Date.Margin still needed, %",
+              "nativeQueryRef": "Margin still needed, %",
+              "displayName": "Margin needed"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Year To Date"
+                    }
+                  },
+                  "Property": "Same months last year, %"
+                }
+              },
+              "queryRef": "Year To Date.Same months last year, %",
+              "nativeQueryRef": "Same months last year, %",
+              "displayName": "Last year"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'FY2027 so far: sales are ahead, margin has to stop falling'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'What Q2 to Q4 must deliver, %. Last year is the margin in the same months'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'FY2027 so far: sales are ahead, margin has to stop falling. What Q2 to Q4 must deliver, %. Last year is the margin in the same months'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

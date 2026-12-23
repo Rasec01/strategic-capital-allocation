@@ -26,6 +26,7 @@ def toy() -> Assumptions:
     a.corporate_sales = [500.0] * N
     a.corporate_ebt = [-800.0] * N
     a.corporate_da = [300.0] * N
+    a.net_interest = [400.0] * N
     a.tax_rate, a.nci_share, a.nwc_pct_sales, a.dividend_growth = 0.21, 0.01, -2.0, 5.0
     a.buybacks = [5_000.0] * N
     a.acquisition_cash = [3_900.0] + [0.0] * (N - 1)

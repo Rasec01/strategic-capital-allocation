@@ -1,0 +1,47 @@
+/// Python's answer for a set of figures. The page recalculates each one in DAX and shows the difference.
+table 'Model Checks'
+	lineageTag: 6e946121-8be9-57f5-91fe-abbc78a43db1
+
+	column 'Check order'
+		dataType: int64
+		formatString: 0
+		lineageTag: 094b36cf-9114-50ee-9908-9b70a791eae5
+		summarizeBy: none
+		sourceColumn: Check order
+
+	column Check
+		dataType: string
+		lineageTag: 7745391f-83a5-5c8a-953e-01ba4762a731
+		summarizeBy: none
+		sourceColumn: Check
+		sortByColumn: 'Check order'
+
+	column Python
+		dataType: double
+		formatString: #,0
+		lineageTag: 041eed31-4000-5978-adb2-b47120f7c3d1
+		summarizeBy: none
+		sourceColumn: Python
+
+	partition 'Model Checks' = m
+		mode: import
+		source =
+				let
+				    Source = #table(
+				        type table [#"Check order" = Int64.Type, #"Check" = text, #"Python" = number],
+				        {
+				            {1, "FY2026 net sales, $m", 87032},
+				            {2, "FY2031 segment sales added up, $m", 100733.544108},
+				            {3, "FY2026 change in sales, sum of drivers, $m", 2747},
+				            {4, "FY2026 change in gross margin, basis points", -99.84155253},
+				            {5, "FY2026 sales against first guidance, $m", 219.48},
+				            {6, "NPV of all 20 projects, each at its own start year, $m", 3033.54057881},
+				            {7, "Portfolio NPV, optimiser, $m", 2444.4036716},
+				            {8, "Portfolio NPV, ranked by IRR, $m", 2273.07423138},
+				            {9, "Portfolio NPV, optimiser, WACC +1 point, $m", 1711.54174759},
+				            {10, "Chance of passing 1.25x in FY2027, debt-funded, %", 40.58},
+				            {11, "Health Care sales growth in FY2027, %", 9.92412154}
+				        }
+				    )
+				in
+				    Source

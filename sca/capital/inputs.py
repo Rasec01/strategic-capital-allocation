@@ -19,7 +19,7 @@ CAP_PCT = {2027: 5.5, 2028: 5.0, 2029: 5.0, 2030: 5.0}  # top of P&G's guidance:
 # Share of the strategic pool not yet committed. The 10-K shows $4,448m of construction in progress at June 2026,
 # so near-term money is largely spoken for; the run-off pattern is an assumption.
 UNCOMMITTED = {2027: 0.25, 2028: 0.50, 2029: 0.75, 2030: 1.00}
-LEVERAGE_CEILING = 1.25  # net debt / EBITDA, policy assumption (the plan is at 1.18x after Thorne)
+LEVERAGE_CEILING = 1.25  # net debt / EBITDA, policy assumption (the plan is at 1.16x after Thorne)
 
 
 @dataclass

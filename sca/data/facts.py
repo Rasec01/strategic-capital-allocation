@@ -26,6 +26,7 @@ ITEMS: dict[str, tuple[str, list[str]]] = {
     "sga": (DURATION, ["SellingGeneralAndAdministrativeExpense"]),
     "operating_income": (DURATION, ["OperatingIncomeLoss"]),
     "interest_expense": (DURATION, ["InterestExpenseNonoperating", "InterestExpense"]),
+    "interest_income": (DURATION, ["InvestmentIncomeInterest"]),
     "pretax_income_domestic": (DURATION, ["IncomeLossFromContinuingOperationsBeforeIncomeTaxesDomestic"]),
     "pretax_income_foreign": (DURATION, ["IncomeLossFromContinuingOperationsBeforeIncomeTaxesForeign"]),
     "pretax_income_reported": (DURATION, ["IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest"]),

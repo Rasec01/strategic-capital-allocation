@@ -1,0 +1,39 @@
+/// Slicer that moves the discount rate; NPV is recalculated from the cash flows.
+table 'Discount Rate'
+	lineageTag: c121e7bd-7e14-5a4f-9427-1057036ce980
+
+	column 'Change in WACC'
+		dataType: string
+		lineageTag: 1cd6a829-580c-5aab-bd64-038fe1acc3b3
+		summarizeBy: none
+		sourceColumn: Change in WACC
+		sortByColumn: 'WACC change'
+
+	column 'WACC change'
+		dataType: double
+		isHidden
+		formatString: 0.0%
+		lineageTag: e43b2b26-4a8c-5c0a-b289-af227005e19f
+		summarizeBy: none
+		sourceColumn: WACC change
+
+	partition 'Discount Rate' = m
+		mode: import
+		source =
+				let
+				    Source = #table(
+				        type table [#"Change in WACC" = text, #"WACC change" = number],
+				        {
+				            {"-2.0 pt", -0.02},
+				            {"-1.5 pt", -0.015},
+				            {"-1.0 pt", -0.01},
+				            {"-0.5 pt", -0.005},
+				            {"Base", 0},
+				            {"+0.5 pt", 0.005},
+				            {"+1.0 pt", 0.01},
+				            {"+1.5 pt", 0.015},
+				            {"+2.0 pt", 0.02}
+				        }
+				    )
+				in
+				    Source

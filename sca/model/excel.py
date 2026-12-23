@@ -88,6 +88,7 @@ def write_workbook(a: Assumptions, path: Path) -> Path:
     A.line(("g", "corp_sales"), "Corporate net sales ($m)", {BASE: a.base_corporate_sales, **yrs(a.corporate_sales)}, input_=True)
     A.line(("g", "corp_ebt"), "Corporate pre-tax ($m)", yrs(a.corporate_ebt), input_=True)
     A.line(("g", "corp_da"), "Corporate D&A ($m)", yrs(a.corporate_da), input_=True)
+    A.line(("g", "net_int"), "Net interest inside pre-tax earnings ($m)", yrs(a.net_interest), input_=True)
     A.line(("g", "buybacks"), "Share repurchases ($m)", yrs(a.buybacks), input_=True)
     A.line(("g", "acq_cash"), "Acquisitions, cash ($m)", yrs(a.acquisition_cash), input_=True)
     A.line(("g", "price"), "Share price for buybacks ($)", yrs(a.share_price), "0.00", input_=True)
@@ -133,7 +134,7 @@ def write_workbook(a: Assumptions, path: Path) -> Path:
     P.line(("G", "ni"), "Net earnings", {fy: f"={P.ref(('G','ebt'),fy)}-{P.ref(('G','tax'),fy)}" for fy in YEARS})
     P.line(("G", "ni_attrib"), "Net earnings attributable to P&G", {BASE: f"={base(('g','base_ni'))}", **{fy: f"={P.ref(('G','ni'),fy)}*(1-{base(('g','nci'))})" for fy in YEARS}}, bold=True)
     P.line(("G", "da"), "D&A", {fy: f"={seg_sum('da', fy)}+{ar(('g','corp_da'),fy)}" for fy in YEARS})
-    P.line(("G", "ebitda"), "EBITDA (pre-tax + D&A)", {fy: f"={P.ref(('G','ebt'),fy)}+{P.ref(('G','da'),fy)}" for fy in YEARS})
+    P.line(("G", "ebitda"), "EBITDA (pre-tax + net interest + D&A)", {fy: f"={P.ref(('G','ebt'),fy)}+{ar(('g','net_int'),fy)}+{P.ref(('G','da'),fy)}" for fy in YEARS})
     cap_row = P.row
     P.line(("G", "capex"), "Capital spending", {fy: f"={ar(('g','capex_pct'),fy)}/100*{P.ref(('G','sales'),fy)}" for fy in YEARS})
     P.line(("G", "capex_pct"), "Capital spending (% of sales)", {fy: f"={P.ref(('G','capex'),fy)}/{P.ref(('G','sales'),fy)}*100" for fy in YEARS}, pct)

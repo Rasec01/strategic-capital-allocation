@@ -1,0 +1,94 @@
+/// HYPOTHETICAL projects, sized from P&G's published segment figures. P&G does not publish project-level data.
+table Projects
+	lineageTag: f729a166-e368-5bed-95ec-b7d0175db132
+
+	column 'Project ID'
+		dataType: string
+		isKey
+		lineageTag: d24c72d5-a67e-5789-998e-5cb7550b1352
+		summarizeBy: none
+		sourceColumn: Project ID
+
+	column Project
+		dataType: string
+		lineageTag: c61ffe18-7105-5b5a-8017-c14f239ac306
+		summarizeBy: none
+		sourceColumn: Project
+
+	column Segment
+		dataType: string
+		lineageTag: f868d884-faf5-56e0-8f4a-c8be7ef67d8d
+		summarizeBy: none
+		sourceColumn: Segment
+
+	column Type
+		dataType: string
+		lineageTag: 9bf82744-a2e6-55fb-8a06-3c93ef851006
+		summarizeBy: none
+		sourceColumn: Type
+
+	column Investment
+		dataType: double
+		formatString: #,0
+		lineageTag: 7ab615b4-f479-5bc2-bf27-f8f4194a189e
+		summarizeBy: none
+		sourceColumn: Investment
+
+	column IRR
+		dataType: double
+		formatString: 0.0%
+		lineageTag: a2a3330c-f149-5bcc-9da6-72500a925d86
+		summarizeBy: none
+		sourceColumn: IRR
+
+	column 'Profitability index'
+		dataType: double
+		formatString: 0.00
+		lineageTag: 24e6a040-a750-5a70-a64c-ccbd73cec9e8
+		summarizeBy: none
+		sourceColumn: Profitability index
+
+	column 'Payback, years'
+		dataType: double
+		formatString: 0.0
+		lineageTag: 90a925b7-2c2a-5fab-b4a1-f4cc78834f94
+		summarizeBy: none
+		sourceColumn: Payback, years
+
+	column Mandatory
+		dataType: string
+		lineageTag: dfa673ed-e3ca-515e-aaa5-940f568e909a
+		summarizeBy: none
+		sourceColumn: Mandatory
+
+	partition Projects = m
+		mode: import
+		source =
+				let
+				    Source = #table(
+				        type table [#"Project ID" = text, #"Project" = text, #"Segment" = text, #"Type" = text, #"Investment" = number, #"IRR" = number, #"Profitability index" = number, #"Payback, years" = number, #"Mandatory" = text],
+				        {
+				            {"P01", "Diaper plant, greenfield", "Baby, Feminine & Family Care", "Capacity", 530, 0.18988741, 1.72680918, 5.33980178, "No"},
+				            {"P02", "Diaper lines, debottlenecking", "Baby, Feminine & Family Care", "Capacity", 230, 0.22300371, 2.08336755, 4.57507331, "No"},
+				            {"P03", "Paper machine", "Baby, Feminine & Family Care", "Capacity", 380, 0.15639591, 1.47467957, 5.98992016, "No"},
+				            {"P04", "Converting-line automation", "Baby, Feminine & Family Care", "Automation", 305, 0.17462827, 1.45121273, 5.02712404, "No"},
+				            {"P05", "Premium feminine-care launch", "Baby, Feminine & Family Care", "Innovation", 120, 0.19710959, 1.93770374, 5.07704879, "No"},
+				            {"P06", "Unit-dose laundry capacity", "Fabric & Home Care", "Capacity", 350, 0.18865098, 1.72312407, 5.37606327, "No"},
+				            {"P07", "Liquids plant automation", "Fabric & Home Care", "Automation", 200, 0.18479244, 1.50587824, 4.86875162, "No"},
+				            {"P08", "Habitat care expansion", "Fabric & Home Care", "Innovation", 75, 0.15769252, 1.61722679, 5.71485536, "No"},
+				            {"P09", "Premium dish-care line", "Fabric & Home Care", "Capacity", 175, 0.20742274, 1.87485129, 5.06901954, "No"},
+				            {"P10", "Skin-care plant", "Beauty", "Capacity", 145, 0.1872509, 1.71808494, 5.41558506, "No"},
+				            {"P11", "Hair-care automation", "Beauty", "Automation", 85, 0.15380958, 1.34188173, 5.37742947, "No"},
+				            {"P12", "Prestige skin-care brand", "Beauty", "Bolt-on", 900, 0.10581483, 1.18257161, 9.21548052, "No"},
+				            {"P13", "Razor line renewal", "Grooming", "Automation", 160, 0.1211384, 1.17788522, 6.02476354, "No"},
+				            {"P14", "Appliance platform launch", "Grooming", "Innovation", 80, 0.20876662, 2.03682735, 4.90407797, "No"},
+				            {"P15", "Oral-care capacity", "Health Care", "Capacity", 205, 0.20770017, 1.87043308, 5.0520868, "No"},
+				            {"P16", "Supplements capacity", "Health Care", "Capacity", 90, 0.21771954, 1.9533114, 4.90174287, "No"},
+				            {"P17", "Consumer-health brand", "Health Care", "Bolt-on", 1500, 0.13465276, 1.4491669, 9.10641865, "No"},
+				            {"P18", "Supply-chain data platform", "Corporate", "Digital", 260, 0.1470577, 1.23233523, 4.55654134, "No"},
+				            {"P19", "Network automation, wave 2", "Corporate", "Automation", 320, 0.21443951, 1.66987474, 4.45460529, "No"},
+				            {"P20", "Water and emissions compliance", "Corporate", "Compliance", 240, -0.0659378, 0.39587069, null, "Yes"}
+				        }
+				    )
+				in
+				    Source

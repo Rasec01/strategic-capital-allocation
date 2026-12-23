@@ -1,0 +1,45 @@
+/// Best portfolio re-solved after each change, against the base case.
+table Sensitivity
+	lineageTag: adac6f6a-6680-5512-ad69-7d19d069c26f
+
+	column 'What changes'
+		dataType: string
+		lineageTag: ca2cacdf-635d-5027-b5bb-f0db50166b42
+		summarizeBy: none
+		sourceColumn: What changes
+		sortByColumn: 'Change order'
+
+	column 'Change order'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 8599a632-ba0b-58bd-bdb3-d8b4f5d9996c
+		summarizeBy: none
+		sourceColumn: Change order
+
+	column 'Change in NPV'
+		dataType: double
+		formatString: #,0
+		lineageTag: ab3422a7-c101-5be7-bd0b-059454eed88c
+		summarizeBy: none
+		sourceColumn: Change in NPV
+
+	partition Sensitivity = m
+		mode: import
+		source =
+				let
+				    Source = #table(
+				        type table [#"What changes" = text, #"Change order" = Int64.Type, #"Change in NPV" = number],
+				        {
+				            {"Budget -$200m", 1, -302.7076489},
+				            {"Budget -$100m", 2, -131.53668058},
+				            {"Budget +$100m", 3, 127.43276116},
+				            {"Budget +$200m", 4, 195.68710989},
+				            {"Budget +$400m", 5, 216.55337141},
+				            {"WACC -1 point", 6, 965.11043376},
+				            {"WACC +1 point", 7, -732.86192401},
+				            {"WACC +2 points", 8, -1205.672937}
+				        }
+				    )
+				in
+				    Source

@@ -1,0 +1,55 @@
+/// Net sales against the first guidance of each year, taken at its midpoint.
+table 'Sales Variance'
+	lineageTag: e28a2713-5e08-5cb1-9c3b-85a5dbc40a8b
+
+	column 'Fiscal year'
+		dataType: int64
+		formatString: 0
+		lineageTag: bc470062-99a7-5da9-b48a-b47b16447aa0
+		summarizeBy: none
+		sourceColumn: Fiscal year
+
+	column Cause
+		dataType: string
+		lineageTag: f728e8c2-6437-58c2-a6f6-3a4a498513ac
+		summarizeBy: none
+		sourceColumn: Cause
+
+	column Variance
+		dataType: double
+		formatString: #,0
+		lineageTag: 0c059492-e978-5e04-9a8d-cb12bb920462
+		summarizeBy: none
+		sourceColumn: Variance
+
+	partition 'Sales Variance' = m
+		mode: import
+		source =
+				let
+				    Source = #table(
+				        type table [#"Fiscal year" = Int64.Type, #"Cause" = text, #"Variance" = number],
+				        {
+				            {2017, "Organic growth", 0},
+				            {2018, "Organic growth", -975.87},
+				            {2019, "Organic growth", 1670.8},
+				            {2020, "Organic growth", 1692.1},
+				            {2021, "Organic growth", 2128.5},
+				            {2022, "Organic growth", 3044.72},
+				            {2023, "Organic growth", 2405.61},
+				            {2024, "Organic growth", -410.03},
+				            {2025, "Organic growth", -1680.78},
+				            {2026, "Organic growth", -842.84},
+				            {2017, "Currency and portfolio changes", -893.99},
+				            {2018, "Currency and portfolio changes", 798.13},
+				            {2019, "Currency and portfolio changes", -1152.96},
+				            {2020, "Currency and portfolio changes", -795.04},
+				            {2021, "Currency and portfolio changes", 1620.5},
+				            {2022, "Currency and portfolio changes", -1259.26},
+				            {2023, "Currency and portfolio changes", -1388.48},
+				            {2024, "Currency and portfolio changes", -427.18},
+				            {2025, "Currency and portfolio changes", -595.39},
+				            {2026, "Currency and portfolio changes", 1062.32}
+				        }
+				    )
+				in
+				    Source

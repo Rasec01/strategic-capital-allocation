@@ -45,6 +45,7 @@ class Assumptions:
     corporate_sales: list[float] = field(default_factory=list)  # $m
     corporate_ebt: list[float] = field(default_factory=list)  # $m
     corporate_da: list[float] = field(default_factory=list)  # $m
+    net_interest: list[float] = field(default_factory=list)  # $m, interest expense less interest income inside pre-tax earnings
     tax_rate: float = 0.0
     nci_share: float = 0.0
     nwc_pct_sales: float = 0.0
@@ -106,6 +107,7 @@ def project(a: Assumptions) -> pd.DataFrame:
             da += d
         ebt += a.corporate_ebt[i]
         da += a.corporate_da[i]
+        ebitda = ebt + a.net_interest[i] + da
         put("Corporate", "ebt", fy, a.corporate_ebt[i])
         net = ebt * (1 - a.tax_rate)
         attrib = net * (1 - a.nci_share)
@@ -120,10 +122,10 @@ def project(a: Assumptions) -> pd.DataFrame:
         eps = attrib / ((prev_shares + shares) / 2)
         g = {"sales": group_sales[fy], "sales_growth": (group_sales[fy] / group_sales[fy - 1] - 1) * 100,
              "ebt": ebt, "tax": ebt * a.tax_rate, "net_income": net, "net_income_attrib": attrib, "da": da,
-             "ebitda": ebt + da, "capex": capex_total, "capex_pct_sales": capex_total / group_sales[fy] * 100,
+             "ebitda": ebitda, "capex": capex_total, "capex_pct_sales": capex_total / group_sales[fy] * 100,
              "change_nwc": dnwc, "cfo": cfo, "fcf": fcf, "fcf_productivity": fcf / attrib * 100,
              "dividends": dividends, "buybacks": a.buybacks[i], "acquisitions": a.acquisition_cash[i],
-             "net_debt": nd, "net_debt_to_ebitda": nd / (ebt + da), "diluted_shares": shares, "eps": eps}
+             "net_debt": nd, "net_debt_to_ebitda": nd / ebitda, "diluted_shares": shares, "eps": eps}
         for k, v in g.items():
             put("Group", k, fy, v)
     put("Group", "sales", BASE, group_sales[BASE])

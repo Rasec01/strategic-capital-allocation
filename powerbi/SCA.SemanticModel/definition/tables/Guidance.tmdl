@@ -1,0 +1,107 @@
+/// P&G's own guidance used as the budget, against what it later reported.
+table Guidance
+	lineageTag: 2bd344a6-68aa-5c61-b04e-da8f86d7b25c
+
+	column 'Fiscal year'
+		dataType: int64
+		formatString: 0
+		lineageTag: 0b54de2d-34e1-5de4-ba9e-a07d173d18d5
+		summarizeBy: none
+		sourceColumn: Fiscal year
+
+	column 'Guided metric'
+		dataType: string
+		lineageTag: 23954882-f8e5-5cbe-a012-5048dee4ad29
+		summarizeBy: none
+		sourceColumn: Guided metric
+		sortByColumn: 'Metric order'
+
+	column 'Metric order'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 6c14b238-9026-5803-af79-2a3617d103a8
+		summarizeBy: none
+		sourceColumn: Metric order
+
+	column 'First guidance'
+		dataType: string
+		lineageTag: 99e3aefb-37af-5b4e-b089-566bae1564b9
+		summarizeBy: none
+		sourceColumn: First guidance
+
+	column 'Actual, %'
+		dataType: double
+		formatString: 0.0
+		lineageTag: 7a905c56-2b3b-56d8-be76-6d04a4bbf5c9
+		summarizeBy: none
+		sourceColumn: Actual, %
+
+	column Result
+		dataType: string
+		lineageTag: 76bc3516-ad85-5ef9-8f29-c0735ba6424a
+		summarizeBy: none
+		sourceColumn: Result
+
+	partition Guidance = m
+		mode: import
+		source =
+				let
+				    Source = #table(
+				        type table [#"Fiscal year" = Int64.Type, #"Guided metric" = text, #"Metric order" = Int64.Type, #"First guidance" = text, #"Actual, %" = number, #"Result" = text],
+				        {
+				            {2017, "Net sales growth", 2, "1%", 0, "Below range"},
+				            {2018, "Net sales growth", 2, "3%", 3, "In range"},
+				            {2019, "Net sales growth", 2, "0% to 1%", 1, "In range"},
+				            {2020, "Net sales growth", 2, "3% to 4%", 5, "Above range"},
+				            {2021, "Net sales growth", 2, "1% to 3%", 7, "Above range"},
+				            {2022, "Net sales growth", 2, "2% to 4%", 5, "Above range"},
+				            {2023, "Net sales growth", 2, "0% to 2%", 2, "In range"},
+				            {2024, "Net sales growth", 2, "3% to 4%", 2, "Below range"},
+				            {2025, "Net sales growth", 2, "2% to 4%", 0, "Below range"},
+				            {2026, "Net sales growth", 2, "1% to 5%", 3, "In range"},
+				            {2027, "Net sales growth", 2, "1% to 3%", null, "Year in progress"},
+				            {2020, "Capital spending, % of sales", 5, "4.5% to 5%", 4.33, "Below range"},
+				            {2021, "Capital spending, % of sales", 5, "4% to 5%", 3.66, "Below range"},
+				            {2022, "Capital spending, % of sales", 5, "4% to 5%", 3.94, "Below range"},
+				            {2023, "Capital spending, % of sales", 5, "5%", 3.73, "Below range"},
+				            {2024, "Capital spending, % of sales", 5, "5%", 3.95, "Below range"},
+				            {2025, "Capital spending, % of sales", 5, "4% to 5%", 4.48, "In range"},
+				            {2026, "Capital spending, % of sales", 5, "4% to 5%", 5.07, "Above range"},
+				            {2027, "Capital spending, % of sales", 5, "4.5% to 5.5%", null, "Year in progress"},
+				            {2017, "Core EPS growth", 3, "4% to 6%", 7, "Above range"},
+				            {2018, "Core EPS growth", 3, "5% to 7%", 8, "Above range"},
+				            {2019, "Core EPS growth", 3, "3% to 8%", 7, "In range"},
+				            {2020, "Core EPS growth", 3, "4% to 9%", 13, "Above range"},
+				            {2021, "Core EPS growth", 3, "3% to 7%", 11, "Above range"},
+				            {2022, "Core EPS growth", 3, "3% to 6%", 3, "In range"},
+				            {2024, "Core EPS growth", 3, "", 12, "No first range"},
+				            {2025, "Core EPS growth", 3, "5% to 7%", 4, "Below range"},
+				            {2026, "Core EPS growth", 3, "0% to 4%", 1, "In range"},
+				            {2027, "Core EPS growth", 3, "0% to 3%", null, "Year in progress"},
+				            {2017, "Free cash flow productivity", 4, "", 94, "No first range"},
+				            {2018, "Free cash flow productivity", 4, "", 104, "No first range"},
+				            {2019, "Free cash flow productivity", 4, "90%", 105, "Above range"},
+				            {2020, "Free cash flow productivity", 4, "90%", 114, "Above range"},
+				            {2021, "Free cash flow productivity", 4, "90%", 107, "Above range"},
+				            {2022, "Free cash flow productivity", 4, "90%", 93, "Above range"},
+				            {2023, "Free cash flow productivity", 4, "90%", 95, "Above range"},
+				            {2024, "Free cash flow productivity", 4, "90%", 105, "Above range"},
+				            {2025, "Free cash flow productivity", 4, "90%", 87, "Below range"},
+				            {2026, "Free cash flow productivity", 4, "85% to 90%", 100, "Above range"},
+				            {2027, "Free cash flow productivity", 4, "85% to 90%", null, "Year in progress"},
+				            {2017, "Organic sales growth", 1, "2%", 2, "In range"},
+				            {2018, "Organic sales growth", 1, "2% to 3%", 1, "Below range"},
+				            {2019, "Organic sales growth", 1, "2% to 3%", 5, "Above range"},
+				            {2020, "Organic sales growth", 1, "3% to 4%", 6, "Above range"},
+				            {2021, "Organic sales growth", 1, "2% to 4%", 6, "Above range"},
+				            {2022, "Organic sales growth", 1, "2% to 4%", 7, "Above range"},
+				            {2023, "Organic sales growth", 1, "3% to 5%", 7, "Above range"},
+				            {2024, "Organic sales growth", 1, "4% to 5%", 4, "In range"},
+				            {2025, "Organic sales growth", 1, "3% to 5%", 2, "Below range"},
+				            {2026, "Organic sales growth", 1, "0% to 4%", 1, "In range"},
+				            {2027, "Organic sales growth", 1, "1% to 3%", null, "Year in progress"}
+				        }
+				    )
+				in
+				    Source

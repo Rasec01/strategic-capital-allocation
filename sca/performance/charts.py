@@ -102,7 +102,7 @@ def leverage_fan(table: pd.DataFrame, ceiling: float, path=FIGURES / "leverage_f
         ax.spines[k].set_visible(False)
     ax.spines["bottom"].set_color(GRID)
     ax.tick_params(length=0)
-    fig.text(0.02, 0.945, "Funding the bolt-ons with debt leaves an even chance of breaking the leverage limit", fontsize=14, fontweight="bold", color=INK)
+    fig.text(0.02, 0.945, "Funding the bolt-ons with debt breaks the leverage limit in over 40% of paths", fontsize=14, fontweight="bold", color=INK)
     fig.text(0.02, 0.89, "Net debt / EBITDA with the step-4 portfolio, no project returns counted. 10,000 paths; bands show 5-95% and 25-75%.", fontsize=10, color=MUTED)
     fig.subplots_adjust(left=0.05, right=0.98, top=0.85, bottom=0.08)
     fig.savefig(path, facecolor="white", metadata={"Date": None})

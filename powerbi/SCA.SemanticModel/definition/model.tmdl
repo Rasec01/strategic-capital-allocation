@@ -1,0 +1,35 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["_Measures", "Fiscal Year", "Segment", "Group Financials", "Segment Financials", "Sales Bridge", "Margin Bridge", "Sales Variance", "Guidance", "Year To Date", "Projects", "Project Cash Flows", "Selection Method", "Funded Projects", "Sensitivity", "Discount Rate", "Funding", "Simulated Range", "Limit Breach", "Stress Cases", "Refinancing", "Model Checks"]
+
+ref table _Measures
+ref table 'Fiscal Year'
+ref table Segment
+ref table 'Group Financials'
+ref table 'Segment Financials'
+ref table 'Sales Bridge'
+ref table 'Margin Bridge'
+ref table 'Sales Variance'
+ref table Guidance
+ref table 'Year To Date'
+ref table Projects
+ref table 'Project Cash Flows'
+ref table 'Selection Method'
+ref table 'Funded Projects'
+ref table Sensitivity
+ref table 'Discount Rate'
+ref table Funding
+ref table 'Simulated Range'
+ref table 'Limit Breach'
+ref table 'Stress Cases'
+ref table Refinancing
+ref table 'Model Checks'
