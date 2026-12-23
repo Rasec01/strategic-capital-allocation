@@ -1,0 +1,282 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="720pt" height="374.4pt" viewBox="0 0 720 374.4" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 374.4 
+L 720 374.4 
+L 720 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 14.4 329.472 
+L 705.6 329.472 
+L 705.6 48.672 
+L 14.4 48.672 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 45.818182 329.472 
+L 86.31563 329.472 
+L 86.31563 265.180335 
+L 45.818182 265.180335 
+z
+" clip-path="url(#pc359f39be9)" style="fill: #8a8984"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 111.136647 265.180335 
+L 151.634096 265.180335 
+L 151.634096 138.976368 
+L 111.136647 138.976368 
+z
+" clip-path="url(#pc359f39be9)" style="fill: #2a78d6"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 176.455112 138.976368 
+L 216.952561 138.976368 
+L 216.952561 82.596941 
+L 176.455112 82.596941 
+z
+" clip-path="url(#pc359f39be9)" style="fill: #2a78d6"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 241.773578 82.596941 
+L 282.271026 82.596941 
+L 282.271026 74.199273 
+L 241.773578 74.199273 
+z
+" clip-path="url(#pc359f39be9)" style="fill: #2a78d6"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 307.092043 144.007584 
+L 347.589492 144.007584 
+L 347.589492 74.199273 
+L 307.092043 74.199273 
+z
+" clip-path="url(#pc359f39be9)" style="fill: #e34948"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 372.410508 180.592205 
+L 412.907957 180.592205 
+L 412.907957 144.007584 
+L 372.410508 144.007584 
+z
+" clip-path="url(#pc359f39be9)" style="fill: #e34948"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 437.728974 200.82973 
+L 478.226422 200.82973 
+L 478.226422 180.592205 
+L 437.728974 180.592205 
+z
+" clip-path="url(#pc359f39be9)" style="fill: #e34948"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 503.047439 211.456309 
+L 543.544888 211.456309 
+L 543.544888 200.82973 
+L 503.047439 200.82973 
+z
+" clip-path="url(#pc359f39be9)" style="fill: #e34948"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 568.365904 212.993417 
+L 608.863353 212.993417 
+L 608.863353 211.456309 
+L 568.365904 211.456309 
+z
+" clip-path="url(#pc359f39be9)" style="fill: #e34948"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 633.68437 329.472 
+L 674.181818 329.472 
+L 674.181818 212.993417 
+L 633.68437 212.993417 
+z
+" clip-path="url(#pc359f39be9)" style="fill: #8a8984"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1"/>
+     <g id="text_1">
+      <text style="font-size: 9.5px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #52514e" x="66.066906" y="340.189773" transform="rotate(-0 66.066906 340.189773)">FY2023</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2"/>
+     <g id="text_2">
+      <text style="font-size: 9.5px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; fill: #52514e" transform="translate(103.226035 341.141443)">Productivity</text>
+      <text style="font-size: 9.5px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; fill: #52514e" transform="translate(113.36877 352.544041)">savings</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_3"/>
+     <g id="text_3">
+      <text style="font-size: 9.5px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #52514e" x="196.703837" y="340.190516" transform="rotate(-0 196.703837 340.190516)">Pricing</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_4"/>
+     <g id="text_4">
+      <text style="font-size: 9.5px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; fill: #52514e" transform="translate(229.215388 341.141443)">Commodities,</text>
+      <text style="font-size: 9.5px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; fill: #52514e" transform="translate(229.560505 352.544041)">tariffs, freight</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_5"/>
+     <g id="text_5">
+      <text style="font-size: 9.5px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; fill: #52514e" transform="translate(309.305611 341.141443)">Product</text>
+      <text style="font-size: 9.5px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; fill: #52514e" transform="translate(318.582955 352.544041)">mix</text>
+     </g>
+    </g>
+    <g id="xtick_6">
+     <g id="line2d_6"/>
+     <g id="text_6">
+      <text style="font-size: 9.5px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; fill: #52514e" transform="translate(374.624076 341.141443)">Product</text>
+      <text style="font-size: 9.5px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; fill: #52514e" transform="translate(361.065795 352.544041)">reinvestment</text>
+     </g>
+    </g>
+    <g id="xtick_7">
+     <g id="line2d_7"/>
+     <g id="text_7">
+      <text style="font-size: 9.5px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; fill: #52514e" transform="translate(440.392307 341.141443)">Foreign</text>
+      <text style="font-size: 9.5px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; fill: #52514e" transform="translate(434.928323 352.544041)">exchange</text>
+     </g>
+    </g>
+    <g id="xtick_8">
+     <g id="line2d_8"/>
+     <g id="text_8">
+      <text style="font-size: 9.5px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; fill: #52514e" transform="translate(503.660851 341.140701)">Restruc-</text>
+      <text style="font-size: 9.5px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; fill: #52514e" transform="translate(509.125577 352.543299)">turing</text>
+     </g>
+    </g>
+    <g id="xtick_9">
+     <g id="line2d_9"/>
+     <g id="text_9">
+      <text style="font-size: 9.5px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; fill: #52514e" transform="translate(564.681308 341.141443)">Other and</text>
+      <text style="font-size: 9.5px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; fill: #52514e" transform="translate(567.478613 352.544041)">rounding</text>
+     </g>
+    </g>
+    <g id="xtick_10">
+     <g id="line2d_10"/>
+     <g id="text_10">
+      <text style="font-size: 9.5px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #52514e" x="653.933094" y="340.189773" transform="rotate(-0 653.933094 340.189773)">FY2026</text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2"/>
+   <g id="line2d_11">
+    <path d="M 86.31563 265.180335 
+L 111.136647 265.180335 
+" clip-path="url(#pc359f39be9)" style="fill: none; stroke: #52514e; stroke-width: 0.8; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_12">
+    <path d="M 151.634096 138.976368 
+L 176.455112 138.976368 
+" clip-path="url(#pc359f39be9)" style="fill: none; stroke: #52514e; stroke-width: 0.8; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_13">
+    <path d="M 216.952561 82.596941 
+L 241.773578 82.596941 
+" clip-path="url(#pc359f39be9)" style="fill: none; stroke: #52514e; stroke-width: 0.8; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_14">
+    <path d="M 282.271026 74.199273 
+L 307.092043 74.199273 
+" clip-path="url(#pc359f39be9)" style="fill: none; stroke: #52514e; stroke-width: 0.8; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_15">
+    <path d="M 347.589492 144.007584 
+L 372.410508 144.007584 
+" clip-path="url(#pc359f39be9)" style="fill: none; stroke: #52514e; stroke-width: 0.8; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_16">
+    <path d="M 412.907957 180.592205 
+L 437.728974 180.592205 
+" clip-path="url(#pc359f39be9)" style="fill: none; stroke: #52514e; stroke-width: 0.8; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_17">
+    <path d="M 478.226422 200.82973 
+L 503.047439 200.82973 
+" clip-path="url(#pc359f39be9)" style="fill: none; stroke: #52514e; stroke-width: 0.8; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_18">
+    <path d="M 543.544888 211.456309 
+L 568.365904 211.456309 
+" clip-path="url(#pc359f39be9)" style="fill: none; stroke: #52514e; stroke-width: 0.8; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_19">
+    <path d="M 608.863353 212.993417 
+L 633.68437 212.993417 
+" clip-path="url(#pc359f39be9)" style="fill: none; stroke: #52514e; stroke-width: 0.8; stroke-linecap: square"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 14.4 329.472 
+L 705.6 329.472 
+" style="fill: none; stroke: #e1e0d9; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 10px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #0b0b0b" x="66.066906" y="258.9489" transform="rotate(-0 66.066906 258.9489)">47.9%</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 10px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #0b0b0b" x="131.385371" y="132.744933" transform="rotate(-0 131.385371 132.744933)">+561</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 10px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #0b0b0b" x="196.703837" y="76.365506" transform="rotate(-0 196.703837 76.365506)">+251</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 10px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #0b0b0b" x="262.022302" y="67.967838" transform="rotate(-0 262.022302 67.967838)">+37</text>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 10px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #0b0b0b" x="327.340767" y="67.967838" transform="rotate(-0 327.340767 67.967838)">-310</text>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 10px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #0b0b0b" x="392.659233" y="137.77615" transform="rotate(-0 392.659233 137.77615)">-163</text>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 10px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #0b0b0b" x="457.977698" y="174.36077" transform="rotate(-0 457.977698 174.36077)">-90</text>
+   </g>
+   <g id="text_18">
+    <text style="font-size: 10px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #0b0b0b" x="523.296163" y="194.598295" transform="rotate(-0 523.296163 194.598295)">-47</text>
+   </g>
+   <g id="text_19">
+    <text style="font-size: 10px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #0b0b0b" x="588.614629" y="205.224874" transform="rotate(-0 588.614629 205.224874)">-7</text>
+   </g>
+   <g id="text_20">
+    <text style="font-size: 10px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #0b0b0b" x="653.933094" y="206.761982" transform="rotate(-0 653.933094 206.761982)">50.2%</text>
+   </g>
+  </g>
+  <g id="text_21">
+   <text style="font-weight: 700; font-size: 14px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #0b0b0b" x="14.4" y="16.848" transform="rotate(-0 14.4 16.848)">Productivity and pricing rebuilt gross margin; mix and reinvestment took over half of it back</text>
+  </g>
+  <g id="text_22">
+   <text style="font-size: 10px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #52514e" x="14.4" y="35.568" transform="rotate(-0 14.4 35.568)">Reported gross margin, % of sales; steps in basis points, FY2024–FY2026 combined. Axis starts at 45%.</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pc359f39be9">
+   <rect x="14.4" y="48.672" width="691.2" height="280.8"/>
+  </clipPath>
+ </defs>
+</svg>

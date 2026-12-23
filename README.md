@@ -11,7 +11,7 @@ FP&A and capital-allocation platform built on **The Procter & Gamble Company**, 
 
 Outputs are an Excel model, a Power BI report and a board presentation.
 
-> **Status: step 2 of 7, driver-based plan.** Step 1 (data layer) is complete and every historical figure is cited to its filing. See [docs/DESIGN.md](docs/DESIGN.md) for the full plan.
+> **Status: step 3 of 7, performance management.** The data layer (step 1) and the driver-based plan (step 2) are complete. Every historical figure is cited to its filing. See [docs/DESIGN.md](docs/DESIGN.md) for the full plan.
 
 ## Quick start
 
@@ -22,6 +22,7 @@ python -m sca download   # ~70 MB from SEC EDGAR into data/raw/
 python -m sca build      # parsed panels in data/processed/ + run manifest in runs/
 python -m sca show       # budget vs actual
 python -m sca plan       # FY2027–FY2031 base case + Excel model (data/processed/plan_base.xlsx)
+python -m sca perform    # budget vs actual in $, bridges, FY2027 tracking (data/processed/perf_*.csv)
 python -m pytest -q
 ```
 
@@ -89,3 +90,52 @@ The tests recalculate the workbook in LibreOffice and require it to match the Py
 | Free cash flow productivity | 93% | 85–90% | above |
 
 The plan's free-cash-flow productivity comes out above guidance. The model doesn't capture the extra cash items behind P&G's adjusted measure (restructuring cash, timing of tax payments). That gap is one of the points to stress in the risk step.
+
+## Performance management
+
+### Budget vs actual, in dollars
+
+The budget is the midpoint of the guidance P&G gave in July, before each year started.
+
+| | FY2024 | FY2025 | FY2026 |
+|---|---|---|---|
+| Net sales, budget ($m) | 84,876 | 86,560 | 86,813 |
+| Net sales, actual ($m) | 84,039 | 84,284 | 87,032 |
+| **Sales variance ($m)** | **−837** | **−2,276** | **+219** |
+| of which organic growth | −410 | −1,681 | −843 |
+| of which currency, portfolio and rounding | −427 | −595 | +1,062 |
+| Core EPS, budget / actual ($) | n/a / 6.59 | 6.99 / 6.83 | 6.97 / 6.89 |
+| Capital spending, budget / actual ($m) | 4,244 / 3,322 | 3,895 / 3,773 | 3,907 / 4,409 |
+
+FY2026 sales beat the budget, but only because of currency: organic growth fell about $0.8bn short. Core EPS has no FY2024 budget because the July 2023 release guided diluted EPS only. The organic split uses P&G's whole-percent growth rates, so it is accurate to about ±$0.4bn.
+
+### Price-volume-mix bridge
+
+![FY2026 net sales bridge](docs/figures/sales_bridge_fy2026.svg)
+
+Each quarter's reported driver percentages are applied to that segment's sales in the same quarter a year earlier. P&G rounds the percentages, so the part they don't explain has its own bar; it is at most $66m for any segment in FY2024–FY2026. The quarterly segment sales, read from the earnings releases, add up to the 10-K figures to within $1m for every segment and year from FY2018 to FY2026.
+
+### Gross-margin bridge
+
+![Gross margin bridge](docs/figures/gross_margin_bridge_fy2023_fy2026.svg)
+
+P&G explains its gross margin in prose every quarter. [`gross_margin.py`](sca/performance/gross_margin.py) records each component as a verbatim quote. For all 17 quarters from FY2023 Q1 to FY2027 Q1, the components add up exactly to the change P&G states. The sales-weighted average of the four quarters matches the change in the 10-K gross margin to within 8 basis points every year.
+
+- Productivity savings added about 560 basis points over three years, and pricing about 250.
+- Unfavourable product mix cost about 310, and product reinvestment about 160.
+- The mix problem sits **inside** segments. Sales moving between segments changed the group's pre-tax margin by less than 2 basis points a year in FY2024–FY2026.
+
+### FY2027 tracking after the first quarter
+
+| Segment | Plan growth, full year | Q1 growth | Growth needed in Q2–Q4 | Pre-tax margin needed in Q2–Q4 | Same quarters last year |
+|---|---|---|---|---|---|
+| Beauty | 2.1% | 6.4% | 0.6% | 20.2% | 19.7% |
+| Grooming | 1.2% | 4.0% | 0.2% | 26.8% | 27.1% |
+| Health Care | 9.9% | 3.0% | 12.3% (2.9% without Thorne) | 23.6% | 24.1% |
+| Fabric & Home Care + Corporate | 2.3% | 3.8% | 1.8% | 20.1% | 20.2% |
+| Baby, Feminine & Family Care | 1.0% | 2.9% | 0.4% | 24.9% | 24.3% |
+| **Group** | **3.0%** | **4.0%** | **2.6% (1.3% without Thorne)** | **22.3%** | **22.2%** |
+
+Sales are ahead of plan. Margin is the risk: the first quarter earned 25.9% before tax against 27.0% a year earlier, and the plan needs the remaining quarters to stop that decline.
+
+Fabric & Home Care and Corporate are shown together because P&G moved Habitat Care from one to the other in Q1 FY2027 and has restated only that quarter's comparative.

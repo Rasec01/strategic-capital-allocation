@@ -4,6 +4,7 @@
   build      parse them into data/processed and write a run manifest
   show       print the budget-vs-actual table
   plan       base-case FY2027–FY2031 plan: CSV + Excel model with live formulas
+  perform    budget vs actual in dollars, price-volume-mix and margin bridges, FY2027 tracking, charts
 """
 from __future__ import annotations
 
@@ -99,6 +100,37 @@ def plan() -> None:
     print(f"\nworkbook: {xlsx}")
 
 
+def perform() -> None:
+    """Step 3 tables (data/processed/perf_*.csv) and charts (docs/figures)."""
+    from .data.facts import wide
+    from .data.quarters import quarterly_segments
+    from .model.calibrate import base_case
+    from .model.plan import project
+    from .performance import charts, gross_margin, pvm, segment_margin, tracker, variance
+
+    read = lambda n: pd.read_csv(PROCESSED_DIR / n)
+    quarters, segments, group = quarterly_segments(), read("segment_panel.csv"), wide(read("group_panel.csv"))
+    qp = pvm.quarterly_pvm(quarters, read("sales_drivers.csv"))
+    ap_ = pvm.annual_pvm(qp)
+    eps = variance.core_eps_panel()
+    bva, eps_s = read("budget_vs_actual.csv"), eps.set_index("fy")["core_eps"]
+    var = pd.concat([variance.variance_table(bva, eps_s, group, s) for s in ("initial", "final")], ignore_index=True)
+    a = base_case()
+    trk = tracker.track(quarters, project(a), 2027, tracker.acquired_sales(a))
+    gm = gross_margin.annual_gross_margin(quarters)
+    out = {"perf_quarterly_segments": quarters, "perf_pvm_quarterly": qp, "perf_pvm_annual": ap_, "perf_core_eps": eps,
+           "perf_variance": var, "perf_gross_margin_quarterly": gross_margin.quarterly_gross_margin(),
+           "perf_gross_margin_annual": gm, "perf_segment_margin": segment_margin.cost_bridge(segments),
+           "perf_margin_rate_mix": segment_margin.rate_mix(segments), "perf_tracker": trk}
+    for name, df in out.items():
+        df.to_csv(PROCESSED_DIR / f"{name}.csv", index=False)
+        print(f"{name:30s} {len(df):5d} rows")
+    charts.write_all(ap_, gm, group)
+    pd.set_option("display.width", 220)
+    print("\n" + trk[["segment", "plan_growth", "ytd_growth", "required_growth", "required_growth_ex_acquisitions",
+                      "ytd_margin", "required_margin", "py_rest_margin"]].round(1).to_string(index=False))
+
+
 def show() -> None:
     pd.set_option("display.width", 200)
     b = pd.read_csv(PROCESSED_DIR / "budget_vs_actual.csv")
@@ -114,9 +146,9 @@ def _git() -> str | None:
 
 def main(argv=None) -> None:
     ap = argparse.ArgumentParser(prog="sca")
-    ap.add_argument("cmd", choices=["download", "build", "show", "plan"])
+    ap.add_argument("cmd", choices=["download", "build", "show", "plan", "perform"])
     a = ap.parse_args(argv)
-    {"download": download, "build": build, "show": show, "plan": plan}[a.cmd]()
+    {"download": download, "build": build, "show": show, "plan": plan, "perform": perform}[a.cmd]()
 
 
 if __name__ == "__main__":
