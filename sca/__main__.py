@@ -5,6 +5,7 @@
   show       print the budget-vs-actual table
   plan       base-case FY2027–FY2031 plan: CSV + Excel model with live formulas
   perform    budget vs actual in dollars, price-volume-mix and margin bridges, FY2027 tracking, charts
+  allocate   evaluate hypothetical projects (NPV, IRR, ROIC, EVA) and choose the portfolio with a MILP
 """
 from __future__ import annotations
 
@@ -131,6 +132,57 @@ def perform() -> None:
                       "ytd_margin", "required_margin", "py_rest_margin"]].round(1).to_string(index=False))
 
 
+def allocate() -> None:
+    """Step 4: project measures, optimal portfolio against ranked lists, sensitivities, downside frontier, workbook."""
+    import dataclasses
+    import shutil
+
+    from .capital import optimise as o
+    from .capital.evaluate import measures
+    from .capital.excel import write_workbook
+    from .capital.inputs import load
+    from .capital.scenarios import history, simulate
+    from .model.recalc import recalculate, soffice
+
+    projects, ctx, budget, w = load()
+    m = pd.DataFrame([measures(p, ctx) for p in projects]).set_index("id", drop=False)
+    v = m["npv"].to_numpy()
+    org, margin = history(pd.read_csv(PROCESSED_DIR / "sales_drivers.csv"), pd.read_csv(PROCESSED_DIR / "segment_panel.csv"))
+    scen = simulate(projects, ctx, org, margin)
+    best = o.optimise(projects, v, ctx.wacc, budget, scen)
+
+    def row(name, p, **extra):
+        return {"portfolio": name, "npv": p.npv, "downside_10pct": p.downside, "capex": sum(p.capex.values()),
+                "acquisitions": sum(p.acquisitions.values()), "projects": len(p.starts),
+                "starts": " ".join(f"{i}:{y}" for i, y in p.starts.items())} | extra
+
+    rows = [row("optimiser", best)]
+    rows += [row(f"ranked by {k}", o.greedy(projects, m[k].to_dict(), v, ctx.wacc, budget, scen)) for k in ("irr", "pi", "npv")]
+    sens = []
+    for d in (-200, -100, 100, 200, 400):
+        p = o.optimise(projects, v, ctx.wacc, budget, extra_pool=d)
+        sens.append(row(f"capex pool {d:+d}m a year", p, npv_change=p.npv - best.npv))
+    for r in (-0.01, 0.01, 0.02):
+        c2 = dataclasses.replace(ctx, wacc=ctx.wacc + r)
+        v2 = pd.Series([measures(p, c2)["npv"] for p in projects]).to_numpy()
+        p = o.optimise(projects, v2, c2.wacc, budget)
+        sens.append(row(f"WACC {r * 100:+.0f} pt", p, npv_change=p.npv - best.npv))
+    front = [row(f"frontier {i}", p) for i, p in enumerate(o.frontier(projects, v, ctx.wacc, budget, scen, points=4))]
+    m["start"] = m["id"].map(best.starts)
+    for name, df in {"cap_projects": m, "cap_portfolios": pd.DataFrame(rows), "cap_sensitivity": pd.DataFrame(sens),
+                     "cap_frontier": pd.DataFrame(front)}.items():
+        df.to_csv(PROCESSED_DIR / f"{name}.csv", index=False)
+    xlsx = write_workbook(projects, ctx, budget, w, best.starts, PROCESSED_DIR / "capital_projects.xlsx")
+    if soffice():
+        shutil.copy(recalculate(xlsx), xlsx)
+    pd.set_option("display.width", 220)
+    print(f"WACC {ctx.wacc:.2%}   HYPOTHETICAL projects\n")
+    print(m[["name", "type", "capex", "npv", "irr", "pi", "roic_year5", "start"]].round(3).to_string())
+    print("\n" + pd.DataFrame(rows).drop(columns="starts").round(0).to_string(index=False))
+    print("\n" + pd.DataFrame(sens)[["portfolio", "npv", "npv_change", "projects"]].round(0).to_string(index=False))
+    print(f"\nworkbook: {xlsx}")
+
+
 def show() -> None:
     pd.set_option("display.width", 200)
     b = pd.read_csv(PROCESSED_DIR / "budget_vs_actual.csv")
@@ -146,9 +198,9 @@ def _git() -> str | None:
 
 def main(argv=None) -> None:
     ap = argparse.ArgumentParser(prog="sca")
-    ap.add_argument("cmd", choices=["download", "build", "show", "plan", "perform"])
+    ap.add_argument("cmd", choices=["download", "build", "show", "plan", "perform", "allocate"])
     a = ap.parse_args(argv)
-    {"download": download, "build": build, "show": show, "plan": plan, "perform": perform}[a.cmd]()
+    {"download": download, "build": build, "show": show, "plan": plan, "perform": perform, "allocate": allocate}[a.cmd]()
 
 
 if __name__ == "__main__":

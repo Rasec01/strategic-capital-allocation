@@ -14,7 +14,7 @@ from .plan import BASE, SEGMENTS, YEARS, Assumptions
 LONG_RUN_ORGANIC = 3.0  # % group organic growth from FY2029 (assumption)
 FY2027_ORGANIC = 2.0  # midpoint of P&G's 1–3% guidance
 CAPEX_PCT = [5.0, 4.5, 4.5, 4.5, 4.5]  # FY2027 = midpoint of 4.5–5.5% guidance; later years assumption
-SHARE_PRICE = 150.0  # $ per share, only used to turn buyback dollars into shares (assumption)
+SHARE_PRICE = 173.94  # close of 22 December 2026 (pginvestor.com)
 DIVIDEND_GROWTH = 5.0  # % a year (assumption)
 BUYBACKS = 5000.0  # $m a year; FY2027 guidance "approximately $5 billion", held flat (assumption after FY2027)
 THORNE_PRICE = 3900.0  # $m, all-cash, closed 1 October 2026 (10-Q for the quarter ended 30 September 2026, Note 8)
@@ -104,6 +104,6 @@ def base_case() -> Assumptions:
         "dividends": f"FY2026 dividends paid, growing {DIVIDEND_GROWTH}% a year per share (assumption)",
         "buybacks": "FY2027 guidance 'approximately $5 billion', held flat (assumption)",
         "acquisition cash": "Thorne, $3.9 billion all-cash, 10-Q Q1 FY2027 Note 8",
-        "share price": f"${SHARE_PRICE:.0f} (assumption; only converts buyback dollars to shares)",
+        "share price": f"${SHARE_PRICE:.2f}, close of 22 December 2026, held flat (assumption; only converts buyback dollars to shares)",
     }
     return a

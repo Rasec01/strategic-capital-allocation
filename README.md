@@ -11,7 +11,7 @@ FP&A and capital-allocation platform built on **The Procter & Gamble Company**, 
 
 Outputs are an Excel model, a Power BI report and a board presentation.
 
-> **Status: step 3 of 7, performance management.** The data layer (step 1) and the driver-based plan (step 2) are complete. Every historical figure is cited to its filing. See [docs/DESIGN.md](docs/DESIGN.md) for the full plan.
+> **Status: step 4 of 7, investment evaluation and optimisation.** The data layer, the driver-based plan and performance management (steps 1–3) are complete. Every historical figure is cited to its filing. See [docs/DESIGN.md](docs/DESIGN.md) for the full plan.
 
 ## Quick start
 
@@ -23,6 +23,7 @@ python -m sca build      # parsed panels in data/processed/ + run manifest in ru
 python -m sca show       # budget vs actual
 python -m sca plan       # FY2027–FY2031 base case + Excel model (data/processed/plan_base.xlsx)
 python -m sca perform    # budget vs actual in $, bridges, FY2027 tracking (data/processed/perf_*.csv)
+python -m sca allocate   # project evaluation + optimal portfolio + workbook (data/processed/capital_projects.xlsx)
 python -m pytest -q
 ```
 
@@ -77,7 +78,7 @@ The tests recalculate the workbook in LibreOffice and require it to match the Py
 | Thorne acquisition | The October 2026 guidance raised all-in growth by one point (to 2–4%). That uplift goes to Health Care. The cash outflow is $3.9bn, from Note 8 of the 10-Q |
 | Margins, D&A, capex split by segment | FY2026 segment actuals, held flat (assumption) |
 | Capital spending | 5.0% of sales in FY2027 (midpoint of the 4.5–5.5% guidance), then 4.5% (assumption) |
-| Payouts | Buybacks of $5bn a year (FY2027 guidance), dividends per share growing 5% (assumption) |
+| Payouts | Buybacks of $5bn a year (FY2027 guidance) at $173.94 a share, the close of 22 December 2026; dividends per share growing 5% (assumption) |
 
 **FY2027 base case against P&G's guidance:**
 
@@ -85,7 +86,7 @@ The tests recalculate the workbook in LibreOffice and require it to match the Py
 |---|---|---|---|
 | Organic sales growth | 2.0% | 1–3% | within |
 | All-in sales growth | 3.0% | 2–4% | within |
-| Diluted EPS growth | 2.9% | 1–5% | within |
+| Diluted EPS growth | 2.8% | 1–5% | within |
 | Capital spending | 5.0% of sales | 4.5–5.5% | within |
 | Free cash flow productivity | 93% | 85–90% | above |
 
@@ -139,3 +140,45 @@ P&G explains its gross margin in prose every quarter. [`gross_margin.py`](sca/pe
 Sales are ahead of plan. Margin is the risk: the first quarter earned 25.9% before tax against 27.0% a year earlier, and the plan needs the remaining quarters to stop that decline.
 
 Fabric & Home Care and Corporate are shown together because P&G moved Habitat Care from one to the other in Q1 FY2027 and has restated only that quarter's comparative.
+
+## Capital allocation
+
+> **The 20 projects are hypothetical.** P&G does not publish project-level data. Each project's size is scaled from its segment's FY2026 capital spending, and its margin is the segment's FY2026 EBITDA margin. Sales per dollar invested, savings rates, ramp-up, project life and probability of success are assumptions, all listed in [`projects.py`](sca/capital/projects.py) and in blue in the workbook. The results show how the method works; they are not a view on P&G's real projects.
+
+### Cost of capital: 8.32%
+
+| Input | Value | Source |
+|---|---|---|
+| Risk-free rate | 5.02% | 10-year Treasury, 22 December 2026 |
+| Equity risk premium | 4.62% | Damodaran, implied, 1 December 2026 |
+| Unlevered beta | 0.74 (0.785 relevered) | Damodaran, Household Products, January 2026 |
+| Credit spread | 0.70% | Damodaran, A1/A+; P&G is Aa3/AA− |
+| Debt / equity | $34.1bn / $421bn | FY2026 10-K; market value at $173.94 a share |
+
+The industry beta is used instead of P&G's own regression beta, which data sites put near 0.3 and which would give an implausibly low cost of equity.
+
+### Evaluation
+
+For every project: NPV, IRR, profitability index, payback, ROIC and EVA. Tests check that NPV equals the present value of EVA plus any value left above book capital. The price paid for the two bolt-on acquisitions uses Thorne's implied multiple, about 3.4 times sales.
+
+### Optimisation
+
+A mixed-integer programme ([`optimise.py`](sca/capital/optimise.py), solved with HiGHS) decides which projects to fund and in which year they start. It maximises NPV subject to:
+- the uncommitted part of the capex pool, up to the top of P&G's guidance band;
+- net debt of at most 1.25× EBITDA, without counting any return from the projects;
+- one mandatory compliance project, two mutually exclusive diaper projects and one project that needs another first;
+- at least one project in every segment.
+
+| Portfolio | NPV ($m) | Average NPV in the worst 10% of scenarios ($m) | Projects |
+|---|---|---|---|
+| **Optimiser** | **2,444** | **1,333** | 17 |
+| Ranked by NPV | 2,301 | 1,139 | 16 |
+| Ranked by IRR or profitability index | 2,273 | 1,179 | 17 |
+
+- **Ranking by IRR misses the pair that only pays together.** The data platform (P18) has one of the lowest IRRs, 14.7%, but it unlocks the network automation (P19), at 21.4%. A ranked list reaches the platform too late.
+- **Scarce money favours the smaller diaper project.** The greenfield plant has the higher NPV ($373m against $249m), but debottlenecking earns more per dollar. With $100m a year more to spend, the optimiser switches to the plant.
+- **Another $100m a year of capex is worth about $77m of NPV; $100m less costs about $132m.**
+- **The selection is stable.** The same 17 projects are chosen with a WACC one point higher or lower. At two points higher, one bolt-on acquisition drops out.
+- **There is almost no trade-off between value and downside in this set.** The most cautious portfolio gives up $27m of NPV to improve the worst-case average by only $8m, because the best projects are also the ones that diversify.
+
+Scenario shocks use the volatility and correlation of P&G's own organic growth and segment margins over FY2018–FY2026. Step 5 extends this to the full plan.
