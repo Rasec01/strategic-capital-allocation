@@ -7,7 +7,7 @@ import numpy as np
 import pandas as pd
 from scipy.optimize import brentq
 
-from ..capital.evaluate import measures
+from ..capital.evaluate import cash_flows, measures
 from ..capital.inputs import LEVERAGE_CEILING, SPEND_YEARS
 from ..capital.optimise import describe, optimise
 from ..model.plan import YEARS
@@ -62,3 +62,19 @@ def responses(a, scenarios, projects, starts, budget, wacc: float, **kw) -> pd.D
     options = {"recommended": (base, low), "buybacks paused": (base, paused), "buybacks paused, later projects stopped": (stop, paused)}
     return pd.DataFrame([{"case": n, "response": o, "peak_leverage": run(a, s, extra_debt=e, buybacks=b, **kw)["leverage"][0].max()}
                          for n, s in scenarios.items() for o, (e, b) in options.items()])
+
+
+def project_returns(projects, starts: dict[str, int], ctx) -> tuple[np.ndarray, np.ndarray]:
+    """Rough yearly return of the funded projects: cumulative cash after tax, and EBITDA grossed up from it, $m.
+
+    The main simulation leaves returns out, which is cautious. This shows how much that matters.
+    """
+    cash, ebitda = np.zeros(len(YEARS)), np.zeros(len(YEARS))
+    for p in projects:
+        for k, f in enumerate(cash_flows(p, ctx)["fcf"] if p.id in starts else []):
+            t = starts[p.id] - YEARS[0] + k
+            if t < len(YEARS):
+                inflow = f + (p.capex * p.phase[k] if k < len(p.phase) else 0.0)
+                cash[t] += inflow
+                ebitda[t] += max(inflow, 0.0) / (1 - ctx.tax)
+    return np.cumsum(cash), ebitda

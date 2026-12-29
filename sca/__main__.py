@@ -240,7 +240,11 @@ def risk() -> None:
                          ("cost of capital at which the consumer-health brand adds nothing, %", 100 * tg.break_even_wacc(by_id["P17"], ctx)),
                          ("NPV lost by delaying the optional FY2028 projects a year, $m", tg.delay_cost(projects, starts, budget, ctx)[0])], columns=["signal", "value"])
     reply = tg.responses(a, scen, projects, starts, budget, ctx.wacc, **kw)
-    for name, df in {"risk_triggers": trig, "risk_responses": reply, "risk_distribution": dist, "risk_probabilities": prob, "risk_stress": stress, "risk_reverse_stress": rev, "risk_check": check,
+    earned, more = tg.project_returns(projects, starts, ctx)
+    over = lambda e, b=None: (lambda r: (r["net_debt"] / (r["ebitda"] + more) > LEVERAGE_CEILING).mean(axis=0))(si.run(a, shocks, extra_debt=e, buybacks=b, **kw))
+    counted = pd.DataFrame({"fy": YEARS, "plan": (runs["plan"]["leverage"] > LEVERAGE_CEILING).mean(axis=0), "funded with debt": over(extra - earned),
+                            "funded by lower buybacks": over(extra - earned, lower)})
+    for name, df in {"risk_with_returns": counted, "risk_triggers": trig, "risk_responses": reply, "risk_distribution": dist, "risk_probabilities": prob, "risk_stress": stress, "risk_reverse_stress": rev, "risk_check": check,
                      "treasury_refinancing": refi, "treasury_liquidity": liq, "treasury_financing_mix": mix}.items():
         df.to_csv(PROCESSED_DIR / f"{name}.csv", index=False)
     leverage_fan(dist[dist["run"] == "portfolio, funded with debt"], LEVERAGE_CEILING)
@@ -257,6 +261,7 @@ def risk() -> None:
     show_("Paying for the bolt-ons", mix)
     show_("Signals that would change the advice", trig)
     show_("Peak leverage of the recommended plan by response", reply)
+    show_("Chance of passing 1.25x when project returns are counted", counted)
 
 
 def powerbi() -> None:

@@ -11,7 +11,7 @@ Can Procter & Gamble afford its plan, which projects should it fund, and how sho
 - **The plan pays for itself.** Free cash flow covers dividends and buybacks from FY2028, though with only $51m to spare that year once maturing debt is refinanced at today's rates. Net debt / EBITDA peaks at 1.16x.
 - **Currency hid a weak year.** FY2026 sales beat the first budget by $219m, but organic growth fell $843m short of the midpoint of guidance.
 - **An optimiser beats a ranking.** Under the same budget, it finds $171m more net present value than ranking projects by IRR ($2,444m against $2,273m).
-- **How projects are paid for matters most.** Using new debt raises the chance of passing 1.25x net debt / EBITDA in FY2027 from 20% to 41%. Buying back $3.0bn less over three years keeps it at 20%.
+- **How projects are paid for matters most.** Using new debt raises the chance of passing 1.25x net debt / EBITDA in FY2027 from 19% to 41%. Buying back $3.0bn less over three years keeps it at 20%.
 
 The projects are **hypothetical**, sized from published segment figures, because P&G does not publish project-level data. The 1.25x limit is an assumption of this study. This is independent work, not affiliated with P&G and not investment advice.
 
@@ -222,11 +222,11 @@ Scenario shocks use the volatility and correlation of P&G's own organic growth a
 
 | Chance of net debt above 1.25x EBITDA | FY2027 | FY2028 | FY2029 | FY2031 |
 |---|---|---|---|---|
-| Plan only | 20% | 22% | 22% | 23% |
+| Plan only | 19% | 22% | 22% | 23% |
 | With the step-4 portfolio, funded with debt | 41% | 46% | 43% | 34% |
 | With the portfolio, funded by lower buybacks | 20% | 23% | 23% | 22% |
 
-EBITDA is pre-tax earnings plus net interest plus depreciation and amortisation. Step 4 treats 1.25x as a limit the plan must meet. Once results vary, the debt-funded portfolio breaks it in more than 40% of the paths in FY2027–FY2029. Trimming buybacks to pay for the two bolt-ons brings the risk back to the plan's level and leaves EPS practically unchanged ($7.05 in FY2028 either way), because the after-tax cost of new debt is close to the earnings yield on the shares. Returns from the projects are not counted.
+EBITDA is pre-tax earnings plus net interest plus depreciation and amortisation. Step 4 treats 1.25x as a limit the plan must meet. Once results vary, the debt-funded portfolio breaks it in more than 40% of the paths in FY2027–FY2029. Trimming buybacks to pay for the two bolt-ons brings the risk back to the plan's level and leaves EPS practically unchanged ($7.05 in FY2028 either way), because the after-tax cost of new debt is close to the earnings yield on the shares. Returns from the projects are not counted, which is cautious. A rough count of them (`risk_with_returns.csv`) leaves the risk with new debt at 41% in FY2027 and 43% in FY2028, then lets it fade to 37% in FY2029 and 22% in FY2031, level with the plan. So new debt about doubles the risk for two years, not permanently.
 
 ### Stress cases
 
