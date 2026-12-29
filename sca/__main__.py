@@ -193,7 +193,7 @@ def risk() -> None:
     from .model.calibrate import base_case
     from .model.plan import YEARS
     from .performance.charts import leverage_fan
-    from .risk import simulate as si, stress as st, treasury as tr
+    from .risk import simulate as si, stress as st, treasury as tr, triggers as tg
 
     read = lambda n: pd.read_csv(PROCESSED_DIR / n)
     a = base_case()
@@ -232,7 +232,15 @@ def risk() -> None:
     check = pd.DataFrame([
         {"measure": "organic sales growth, points", "simulated_sd": runs["plan"]["organic"][:, 0].std(), "actual_miss_vs_guidance": miss("organic_sales_growth")},
         {"measure": "EPS growth, points", "simulated_sd": (runs["plan"]["eps"][:, 0] / a.base_eps * 100).std(), "actual_miss_vs_guidance": miss("core_eps_growth")}])
-    for name, df in {"risk_distribution": dist, "risk_probabilities": prob, "risk_stress": stress, "risk_reverse_stress": rev, "risk_check": check,
+    starts = {k: int(v) for k, v in best.items()}
+    in_plan, at_limit = tg.margin_for_limit(a, extra, lower, read("perf_tracker.csv").set_index("segment").loc["Group"], **kw)
+    by_id = {p.id: p for p in projects}
+    trig = pd.DataFrame([("margin of the remaining quarters in the plan, %", in_plan), ("margin of the remaining quarters at 1.25x, %", at_limit),
+                         ("cost of capital at which the prestige brand adds nothing, %", 100 * tg.break_even_wacc(by_id["P12"], ctx)),
+                         ("cost of capital at which the consumer-health brand adds nothing, %", 100 * tg.break_even_wacc(by_id["P17"], ctx)),
+                         ("NPV lost by delaying the optional FY2028 projects a year, $m", tg.delay_cost(projects, starts, budget, ctx)[0])], columns=["signal", "value"])
+    reply = tg.responses(a, scen, projects, starts, budget, ctx.wacc, **kw)
+    for name, df in {"risk_triggers": trig, "risk_responses": reply, "risk_distribution": dist, "risk_probabilities": prob, "risk_stress": stress, "risk_reverse_stress": rev, "risk_check": check,
                      "treasury_refinancing": refi, "treasury_liquidity": liq, "treasury_financing_mix": mix}.items():
         df.to_csv(PROCESSED_DIR / f"{name}.csv", index=False)
     leverage_fan(dist[dist["run"] == "portfolio, funded with debt"], LEVERAGE_CEILING)
@@ -247,6 +255,8 @@ def risk() -> None:
     show_("Refinancing", refi)
     show_("Liquidity, 12 months, markets closed", liq[["case", "response", "surplus_without_364d", "surplus", "coverage"]])
     show_("Paying for the bolt-ons", mix)
+    show_("Signals that would change the advice", trig)
+    show_("Peak leverage of the recommended plan by response", reply)
 
 
 def powerbi() -> None:
@@ -254,6 +264,13 @@ def powerbi() -> None:
     from .powerbi.build import write_project
 
     print(f"open in Power BI Desktop: {write_project()}")
+
+
+def dashboard() -> None:
+    """Step 7: write the web dashboard."""
+    from .dashboard import write
+
+    print(f"open in a browser: {write()}")
 
 
 def show() -> None:
@@ -271,9 +288,9 @@ def _git() -> str | None:
 
 def main(argv=None) -> None:
     ap = argparse.ArgumentParser(prog="sca")
-    ap.add_argument("cmd", choices=["download", "build", "show", "plan", "perform", "allocate", "risk", "powerbi"])
+    ap.add_argument("cmd", choices=["download", "build", "show", "plan", "perform", "allocate", "risk", "powerbi", "dashboard"])
     a = ap.parse_args(argv)
-    {"download": download, "build": build, "show": show, "plan": plan, "perform": perform, "allocate": allocate, "risk": risk, "powerbi": powerbi}[a.cmd]()
+    {"download": download, "build": build, "show": show, "plan": plan, "perform": perform, "allocate": allocate, "risk": risk, "powerbi": powerbi, "dashboard": dashboard}[a.cmd]()
 
 
 if __name__ == "__main__":

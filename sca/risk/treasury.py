@@ -7,6 +7,7 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 
+from .stress import PAUSED, pause
 from ..model.plan import YEARS, Assumptions
 from .simulate import run, zero
 
@@ -39,7 +40,7 @@ def liquidity(a: Assumptions, results: dict[str, dict]) -> pd.DataFrame:
     rows = []
     for name, r in results.items():
         fcf, div = r["fcf"][0, 0], r["dividends"][0, 0]
-        for response, bb in (("as planned", a.buybacks[0]), ("buybacks suspended", 0.0)):
+        for response, bb in (("as planned", a.buybacks[0]), (PAUSED, pause(a.buybacks)[0])):
             uses = MATURITIES[2027] + COMMERCIAL_PAPER + div + bb + a.acquisition_cash[0]
             own = CASH + fcf
             rows.append({"case": name, "response": response, "cash": CASH, "fcf": fcf, "facility_5y": FACILITY_5Y, "facility_364d": FACILITY_364D,

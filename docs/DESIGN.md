@@ -36,16 +36,16 @@ How should P&G allocate its capital spending across its five segments and a set 
 | 5 | Optimisation | Mixed-integer selection with SciPy `milp` (HiGHS). Constraints: capex at 4–5% of sales (P&G's own guidance band), dividend and buyback commitments, net-debt/EBITDA ceiling, minimum liquidity, strategic minimums by segment. Efficient frontier of NPV against downside risk |
 | 6 | Risk | Monte Carlo on volume, price, commodity costs and FX, with correlations estimated from P&G's own quarterly sales-driver history; CVaR of free cash flow; stress cases |
 | 7 | Treasury | Liquidity runway, financing mix, covenant-style headroom tests, and the effect on the credit rating |
-| 8 | Governance | Investment-committee decision log, post-investment tracking (planned vs realised for each project), audit trail of every run |
+| 8 | Governance | Signals that would change the advice, solved from the model. An investment-committee decision log and post-investment tracking were planned but not built, because the projects are hypothetical |
 
 ## Deliverables
 
 1. Python engine with tests and CI.
 2. Excel model built from live formulas.
-3. **Power BI report** as a Power BI Project (`.pbip`). Its data model, DAX measures and report layout are plain text in the repo, so they can be reviewed in git, and the project opens directly in Power BI Desktop. The underlying tables are also exported as CSV and Parquet.
+3. **Power BI report** as a Power BI Project (`.pbip`). Its data model, DAX measures and report layout are plain text in the repo, so they can be reviewed in git, and the project opens directly in Power BI Desktop. The data sits inside the model files.
 4. Interactive executive dashboard (a web page).
 5. Board-level investment presentation (Slides artifact, exportable to PowerPoint).
-6. Validation report: XBRL reconciliation, a test that Python and Excel give the same results, and solver checks.
+6. Validation: XBRL reconciliation, Python against Excel, solver checks and Python against Power BI, all as automated tests or the Model checks page of the report.
 
 ## Build plan
 

@@ -124,7 +124,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Suspending buybacks for two years protects the balance sheet'"
+                  "Value": "'Pausing buybacks limits the damage to the balance sheet'"
                 }
               }
             }
@@ -157,7 +157,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Suspending buybacks for two years protects the balance sheet. Peak leverage is the highest net debt / EBITDA in FY2027-FY2031'"
+                  "Value": "'Pausing buybacks limits the damage to the balance sheet. Peak leverage is the highest net debt / EBITDA in FY2027-FY2031'"
                 }
               }
             }

@@ -161,9 +161,9 @@ def build() -> dict[str, Table]:
                               "Share of simulated plans in which net debt / EBITDA passes the limit.")
     r = _read("risk_stress")
     liq = _read("treasury_liquidity")
-    r = r.merge(liq.assign(response=liq["response"].replace("buybacks suspended", "buybacks suspended FY2027-28"))[["case", "response", "surplus"]], on=["case", "response"], validate="1:1")
+    r = r.merge(liq[["case", "response", "surplus"]], on=["case", "response"], validate="1:1")
     t["Stress Cases"] = Table(pd.DataFrame({"Stress case": r["case"].map(CASES), "Case order": r["case"].map({c: i for i, c in enumerate(CASES, 1)}),
-                                            "Response": r["response"].map({"as planned": "Buybacks as planned", "buybacks suspended FY2027-28": "Buybacks suspended FY2027-FY2028"}),
+                                            "Response": r["response"].map({"as planned": "Buybacks as planned", "buybacks paused from January 2027": "Buybacks paused from January 2027"}),
                                             "EPS FY2027": r["eps_fy2027"], "Peak leverage": r["peak_leverage"], "Liquidity surplus": r["surplus"]}),
                               "Deterministic cases. Liquidity is over 12 months with debt markets closed.", {"Stress case": "Case order"}, ("Case order",))
     f = _read("treasury_refinancing")

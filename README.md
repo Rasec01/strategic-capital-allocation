@@ -1,17 +1,32 @@
 # Strategic Capital Allocation: P&G
 
-FP&A and capital-allocation platform built on **The Procter & Gamble Company**, using only its SEC filings. It covers:
-- a driver-based plan;
-- budget vs actual against P&G's own guidance;
-- price-volume-mix bridges;
-- investment evaluation;
-- capital allocation through mixed-integer optimisation;
-- risk and treasury constraints;
-- investment governance.
+Can Procter & Gamble afford its plan, which projects should it fund, and how should it pay for them? This repo answers those questions with a five-year plan, a project optimiser and a risk model, built from P&G's SEC filings.
 
-Outputs are an Excel model, a Power BI report and a board presentation.
+**[Open the interactive dashboard](https://cesarglez.com/capital.html)**
 
-> **Status: step 6 of 7, Power BI report.** The data layer, the driver-based plan, performance management, capital allocation, and risk and treasury (steps 1–5) are complete. Every historical figure is cited to its filing. See [docs/DESIGN.md](docs/DESIGN.md) for the full plan.
+![Capital allocation page of the Power BI report](docs/figures/powerbi_capital.png)
+
+## What it found
+
+- **The plan pays for itself.** Free cash flow covers dividends and buybacks from FY2028, though with only $51m to spare that year once maturing debt is refinanced at today's rates. Net debt / EBITDA peaks at 1.16x.
+- **Currency hid a weak year.** FY2026 sales beat the first budget by $219m, but organic growth fell $843m short of the midpoint of guidance.
+- **An optimiser beats a ranking.** Under the same budget, it finds $171m more net present value than ranking projects by IRR ($2,444m against $2,273m).
+- **How projects are paid for matters most.** Using new debt raises the chance of passing 1.25x net debt / EBITDA in FY2027 from 20% to 41%. Buying back $3.0bn less over three years keeps it at 20%.
+
+The projects are **hypothetical**, sized from published segment figures, because P&G does not publish project-level data. The 1.25x limit is an assumption of this study. This is independent work, not affiliated with P&G and not investment advice.
+
+## What is inside
+
+| Part | Tools |
+|---|---|
+| Data layer with every historical figure traced to its filing | SEC EDGAR, XBRL, pandas |
+| Driver-based plan to FY2031 | Python and an Excel model with live formulas |
+| Budget vs actual, price-volume-mix and margin bridges | P&G's own guidance as the budget |
+| Project evaluation and capital allocation | WACC, NPV, IRR, mixed-integer optimisation (HiGHS) |
+| Risk and treasury | Monte Carlo, stress cases, liquidity, refinancing |
+| Reporting | Power BI (TMDL, PBIR, DAX), web dashboard |
+
+See [docs/DESIGN.md](docs/DESIGN.md) for the design.
 
 ## Quick start
 
@@ -26,6 +41,7 @@ python -m sca perform    # budget vs actual in $, bridges, FY2027 tracking (data
 python -m sca allocate   # project evaluation + optimal portfolio + workbook (data/processed/capital_projects.xlsx)
 python -m sca risk       # Monte Carlo, stress cases, liquidity, refinancing (data/processed/risk_*.csv, treasury_*.csv)
 python -m sca powerbi    # Power BI project (powerbi/SCA.pbip)
+python -m sca dashboard  # web dashboard (docs/dashboard.html)
 python -m pytest -q
 ```
 
@@ -214,23 +230,40 @@ EBITDA is pre-tax earnings plus net interest plus depreciation and amortisation.
 
 ### Stress cases
 
-| Case | EPS FY2027 | EPS FY2028 | Highest net debt / EBITDA | Same, buybacks suspended for two years |
+| Case | EPS FY2027 | EPS FY2028 | Highest net debt / EBITDA | Same, buybacks paused from January 2027 |
 |---|---|---|---|---|
-| Plan | $6.78 | $7.03 | 1.16x | 0.96x |
-| Input costs, FY2022 replay | $6.29 | $6.76 | 1.29x | 1.08x |
-| Strong dollar, FY2023 replay | $6.29 | $6.50 | 1.35x | 1.08x |
-| Price war (hypothetical, prices never recover) | $5.79 | $5.60 | 2.00x | 1.55x |
-| All three together | $4.90 | $4.89 | 2.52x | 2.03x |
+| Plan | $6.78 | $7.03 | 1.16x | 1.06x |
+| Input costs, FY2022 replay | $6.29 | $6.76 | 1.29x | 1.18x |
+| Strong dollar, FY2023 replay | $6.29 | $6.50 | 1.35x | 1.19x |
+| Price war (hypothetical, prices never recover) | $5.79 | $5.60 | 2.00x | 1.66x |
+| All three together | $4.90 | $4.89 | 2.52x | 2.15x |
+
+The pause runs to June 2028. It cannot undo what was already bought back: $1.25bn in the first quarter, and the second quarter is assumed at the same pace.
 
 **Reverse stress.** A permanent margin loss of 1.2 points in every segment takes leverage to 1.25x; 2.4 points takes it to 1.5x. It takes 5.5 points before free cash flow only just covers the dividend.
 
 ### Treasury
 
-- **Liquidity.** Suppose bond and commercial-paper markets closed for the twelve months from June 2026. Cash, free cash flow and the undrawn $8bn credit facility would cover every maturity, the dividend, the Thorne purchase and the buybacks 1.08 times, a surplus of $2.4bn. Without the $4.8bn facility that must be renewed each October, there would be a $2.4bn gap, which suspending buybacks closes. With the full facility, the price war just breaks even and the combined stress leaves a $2.2bn gap; suspending buybacks closes both.
+- **Liquidity.** Suppose bond and commercial-paper markets closed for the twelve months from June 2026. Cash, free cash flow and the undrawn $8bn credit facility would cover every maturity, the dividend, the Thorne purchase and the buybacks 1.08 times, a surplus of $2.4bn. Without the $4.8bn facility that must be renewed each October, there would be a $2.4bn gap, which pausing buybacks from January just closes ($84m to spare). With the full facility, the price war just breaks even and the combined stress leaves a $2.2bn gap; pausing buybacks closes both, the second with only $0.3bn to spare.
 - **Refinancing.** $16.8bn of long-term debt matures by FY2031. It carries about 3.3% on average; rolling it at 5.72% adds $78m of interest in FY2027 and $379m in FY2031, about $0.13 of EPS.
 - **Credit quality.** Operating income covers interest 22.5 times. In Damodaran's coverage bands that is the AAA range, but it is a rough proxy: P&G is rated Aa3/AA−, and the rating agencies also weigh debt levels and shareholder payouts.
 
+### Signals that would change the advice
+
+These thresholds are solved from the model for the recommended plan, which pays for the projects with lower buybacks.
+
+| Signal | Level | Response |
+|---|---|---|
+| Pre-tax margin for the rest of FY2027 | 20.7%, against 22.3% in the plan | Pause buybacks: leverage would reach 1.25x in FY2027. The pause takes it to 1.21x, and to 0.98x in FY2028 |
+| Leverage above 1.25x with buybacks paused | Still true for FY2028 in the price war (1.42x, peaking at 1.78x) | Stop projects that have not started, except compliance; the peak falls to 1.63x |
+| Cost of capital | 9.3%, against 8.32% | Drop the prestige skin-care acquisition, whose NPV reaches zero |
+| Project budget | $100m a year more | Build the greenfield diaper plant instead of upgrading lines and re-time three projects, for $127m more NPV |
+
+Holding every optional project until FY2029 would cost about $154m of NPV, after re-optimising within the same budget.
+
 ## Power BI report
+
+![Plan page](docs/figures/powerbi_plan.png)
 
 Open [`powerbi/SCA.pbip`](powerbi) in Power BI Desktop and click **Refresh**. The data is stored in the model files, so there is no path or login to set up.
 

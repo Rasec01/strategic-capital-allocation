@@ -52,15 +52,15 @@ table 'Stress Cases'
 				        type table [#"Stress case" = text, #"Case order" = Int64.Type, #"Response" = text, #"EPS FY2027" = number, #"Peak leverage" = number, #"Liquidity surplus" = number],
 				        {
 				            {"Plan", 1, "Buybacks as planned", 6.78122406, 1.16148859, 2383.67850811},
-				            {"Plan", 1, "Buybacks suspended FY2027-FY2028", 6.74099084, 0.96263731, 7383.67850811},
+				            {"Plan", 1, "Buybacks paused from January 2027", 6.7610476, 1.06206295, 4883.67850811},
 				            {"Input costs, as FY2022", 2, "Buybacks as planned", 6.29351101, 1.28811882, 1201.99514542},
-				            {"Input costs, as FY2022", 2, "Buybacks suspended FY2027-FY2028", 6.2561714, 1.07637945, 6201.99514542},
+				            {"Input costs, as FY2022", 2, "Buybacks paused from January 2027", 6.27478565, 1.18224913, 3701.99514542},
 				            {"Strong dollar, as FY2023", 3, "Buybacks as planned", 6.29140995, 1.35132695, 1172.69961387},
-				            {"Strong dollar, as FY2023", 3, "Buybacks suspended FY2027-FY2028", 6.25408281, 1.08421098, 6172.69961387},
+				            {"Strong dollar, as FY2023", 3, "Buybacks paused from January 2027", 6.27269085, 1.19072497, 3672.69961387},
 				            {"Price war (hypothetical)", 4, "Buybacks as planned", 5.79225549, 1.99777232, -38.0323191},
-				            {"Price war (hypothetical)", 4, "Buybacks suspended FY2027-FY2028", 5.75788985, 1.5452739, 4961.9676809},
+				            {"Price war (hypothetical)", 4, "Buybacks paused from January 2027", 5.77502154, 1.6595697, 2461.9676809},
 				            {"All three together", 5, "Buybacks as planned", 4.89967029, 2.51916104, -2224.88808094},
-				            {"All three together", 5, "Buybacks suspended FY2027-FY2028", 4.87060038, 2.03191456, 2775.11191906}
+				            {"All three together", 5, "Buybacks paused from January 2027", 4.88509209, 2.15498731, 275.11191906}
 				        }
 				    )
 				in

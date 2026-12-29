@@ -324,8 +324,8 @@ table _Measures
 		displayFolder: Risk
 		lineageTag: 71c1c766-7962-565a-9c49-4cd9fc0c50fe
 
-	/// Peak leverage with buybacks suspended in FY2027 and FY2028.
-	measure 'Peak leverage, buybacks suspended' = CALCULATE([Peak leverage], 'Stress Cases'[Response] = "Buybacks suspended FY2027-FY2028")
+	/// Peak leverage with buybacks paused from January 2027 to June 2028.
+	measure 'Peak leverage, buybacks suspended' = CALCULATE([Peak leverage], 'Stress Cases'[Response] = "Buybacks paused from January 2027")
 		formatString: 0.00\x
 		displayFolder: Risk
 		lineageTag: ed606d5e-0e55-5b34-9dbb-418051d5717d

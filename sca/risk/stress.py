@@ -4,13 +4,14 @@
   strong dollar   segment FX effects of FY2023 (earnings releases) hit FY2027, plus the gross-margin cost P&G reported that year
   price war       hypothetical: organic price -3 and volume -2 points in FY2027, -1 and -1 in FY2028; lost price falls to margin
   combined        all three together
-Each is run with buybacks as planned and with buybacks suspended in FY2027 and FY2028.
+Each is run with buybacks as planned and with buybacks paused from January 2027 to June 2028. What was bought back before that stays.
 """
 from __future__ import annotations
 
 import numpy as np
 import pandas as pd
 
+from ..model.calibrate import BUYBACKS_DONE
 from ..model.plan import SEGMENTS, YEARS, Assumptions
 from .simulate import DRIVERS, Shocks, run, zero
 
@@ -43,11 +44,19 @@ def cases(a: Assumptions, drivers: pd.DataFrame, segments: pd.DataFrame) -> dict
             "price war (hypothetical)": war, "combined": both}
 
 
+PAUSED = "buybacks paused from January 2027"
+
+
+def pause(buybacks) -> list[float]:
+    """No buybacks from January 2027 to the end of FY2028."""
+    return [min(BUYBACKS_DONE, buybacks[0]), 0.0] + list(buybacks[2:])
+
+
 def table(a: Assumptions, scenarios: dict[str, Shocks], **kw) -> pd.DataFrame:
-    paused = [0.0, 0.0] + list(a.buybacks[2:])
+    paused = pause(a.buybacks)
     rows = []
     for name, s in scenarios.items():
-        for response, bb in (("as planned", None), ("buybacks suspended FY2027-28", paused)):
+        for response, bb in (("as planned", None), (PAUSED, paused)):
             r = run(a, s, buybacks=bb, **kw)
             rows.append({"case": name, "response": response, "eps_fy2027": r["eps"][0, 0], "eps_fy2028": r["eps"][0, 1], "eps_fy2031": r["eps"][0, 4],
                          "ebt_fy2027": r["ebt"][0, 0], "fcf_fy2027": r["fcf"][0, 0], "fcf_after_dividends_fy2027": r["fcf"][0, 0] - r["dividends"][0, 0],

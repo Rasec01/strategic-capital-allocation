@@ -204,7 +204,7 @@ def pages(t: dict) -> list[Page]:
 
     # 3 ------------------------------------------------------------ plan
     p = Page("p3_plan", "Plan", "Free cash flow covers dividends and buybacks from FY2028",
-             "Base plan: organic growth of 2% in FY2027 and 3% from FY2029, segment margins held at FY2026, $5bn of buybacks a year.")
+             "Base plan: organic growth of 2% in FY2027 and 3% from FY2029, segment margins held at FY2026, $5bn of buybacks a year. Refinancing at today's rates is not included.")
     a, b = cells(2, 84, 300)
     c, d = cells(2, 398, 298)
     seg = [props({"data": [{"scopeId": {"Comparison": {"ComparisonKind": 0, "Left": field("Segment.Segment")[0], "Right": {"Literal": {"Value": f"'{s}'"}}}}}]}, fill=colour(k))
@@ -255,7 +255,7 @@ def pages(t: dict) -> list[Page]:
     p.add("refi", "columnChart", c, {"Category": ["Fiscal Year.Year"], "Y": ["[Debt maturing]"]}, {"dataPoint": [props(defaultColor=colour(BLUE))], "legend": [props(show=False)]} | axis_off | labels,
           f"${refi['Debt maturing'].sum() / 1000:.1f}bn of debt must be refinanced by FY2031", f"$ million maturing. At today's rate it adds ${refi['Extra interest'].iloc[-1]:,.0f}m of yearly interest")
     p.add("stress", "tableEx", d, {"Values": ["Stress Cases.Stress case", ("[EPS, buybacks as planned]", "EPS FY2027"), ("[Peak leverage, buybacks as planned]", "Peak leverage"), ("[Peak leverage, buybacks suspended]", "If buybacks stop")]}, {"total": [props(totals=False)]},
-          "Suspending buybacks for two years protects the balance sheet", "Peak leverage is the highest net debt / EBITDA in FY2027-FY2031", sort=("Stress Cases.Stress case", "Ascending"))
+          "Pausing buybacks limits the damage to the balance sheet", "Peak leverage is the highest net debt / EBITDA in FY2027-FY2031", sort=("Stress Cases.Stress case", "Ascending"))
     p.add("liquidity", "clusteredBarChart", e, {"Category": ["Stress Cases.Stress case"], "Series": ["Stress Cases.Response"], "Y": ["[Liquidity surplus]"]}, bar_axis | labels,
           "Only a combined stress leaves a real funding gap", "12-month surplus with debt markets closed, $ million", sort=("Stress Cases.Stress case", "Ascending"))
     p.isolate("funding", "refi", "stress", "liquidity")

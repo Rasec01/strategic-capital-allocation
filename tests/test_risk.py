@@ -109,3 +109,17 @@ def test_ebitda_is_before_all_interest():
     more = si.run(a, si.zero(), debt_rate=0.05, extra_debt=np.full(len(YEARS), 1000.0))
     assert (more["ebt"][:, 1:] < base["ebt"][:, 1:]).all()
     assert np.allclose(more["ebitda"], base["ebitda"])
+
+
+def test_break_even_wacc_is_where_npv_is_zero():
+    import dataclasses
+
+    from sca.capital.evaluate import Context, measures
+    from sca.capital.projects import build_projects
+    from sca.risk.triggers import break_even_wacc
+
+    p = next(x for x in build_projects({s: 500.0 for s in SEGMENTS}) if x.id == "P12")
+    ctx = Context(wacc=0.0832, tax=0.21, ebitda_margin={s: 0.27 for s in SEGMENTS}, nwc_ratio=0.09, acquisition_multiple=3.36)
+    r = break_even_wacc(p, ctx)
+    assert abs(measures(p, dataclasses.replace(ctx, wacc=r))["npv"]) < 1e-3
+    assert measures(p, dataclasses.replace(ctx, wacc=r + 0.005))["npv"] < 0

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>P&amp;G capital plan</title>
+<meta name="claude:search" content="Interactive dashboard on Procter & Gamble's capital plan for FY2027 to FY2031. Pick how projects are funded, move the cost of capital, compare stress cases and break down sales growth. Navy and gold, built from SEC filings with hypothetical projects.">
+<meta name="description" content="Interactive case study: can Procter & Gamble afford its plan, which projects should it fund, and how should it pay for them?">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1522);--ink:light-dark(#14233a,#e9eef6);--soft:light-dark(#56657a,#a3b0c3);--line:light-dark(#d9dfe8,#2b3a52);--field:light-dark(#f4f1e8,#14213a);--navy:#0b1f3a;--gold:#c9a95c;--goldink:light-dark(#7d6223,#d9bd78);--blue:light-dark(#257de0,#4f9cf0);--grey:light-dark(#8b96a5,#7c899c);--risk:light-dark(#c9501a,#f08a55)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Segoe UI",system-ui,-apple-system,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;line-height:1.06;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(28px,3.6vw,38px)}
+p{margin:0;max-width:68ch}a{color:var(--goldink)}
+.band{padding:clamp(32px,4.5vw,60px) max(16px,5vw)}.in{max-width:1180px;margin:auto;display:grid;gap:24px}
+.soft{color:var(--soft)}.small{font-size:14px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+button{font:inherit;font-size:15px;min-height:44px;padding:8px 16px;border:1px solid var(--line);border-radius:6px;background:transparent;color:inherit;cursor:pointer}
+button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#14233a;font-weight:600}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.nums{display:flex;flex-wrap:wrap;gap:16px 48px}.nums b{display:block;font:700 clamp(34px,4.6vw,48px)/1.05 "Cormorant Garamond",Georgia,serif;font-variant-numeric:lining-nums}
+.nums span{font-size:14px;color:var(--soft)}
+svg{display:block;width:100%}svg text{font-size:13px;fill:var(--soft)}svg .v{fill:var(--ink);font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}th{text-align:left;font-weight:600;color:var(--soft);font-size:14px}
+th,td{padding:8px 10px 8px 0;border-bottom:1px solid var(--line)}.r{text-align:right}
+select{font:inherit;min-height:44px;padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:inherit;max-width:100%}
+input[type=range]{width:100%;height:44px;accent-color:var(--gold)}label{font-size:14px;color:var(--soft);display:grid;gap:4px}
+.row{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:12px;align-items:center;font-size:15px}
+.bar{display:flex;align-items:center;gap:10px}.bar i{height:26px;border-radius:0 3px 3px 0;flex:none}
+@media(max-width:600px){.opt{display:none}table{font-size:14px}.row{grid-template-columns:minmax(0,120px) minmax(0,1fr);font-size:14px}}
+</style>
+</head>
+<body>
+<style>
+.hero{background:var(--navy);color:#f2f5fa;--ink:#f2f5fa;--soft:#b4c1d4;--line:#3b5072;--blue:#6fb0f7;--risk:#ff9a66}
+.hero .in{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px 48px;align-items:center}.hero .txt{display:grid;gap:22px}
+@media(max-width:860px){.hero .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="band hero"><div class="in">
+<div class="txt">
+<h1>P&amp;G can afford its plan, but not its next projects on new debt alone</h1>
+<p>A case study on Procter &amp; Gamble for FY2027 to FY2031, built from its SEC filings. Choose how to pay for $5.6bn of new projects:</p>
+<div class="seg" id="fund" role="group" aria-label="How the projects are funded"></div>
+<div class="nums" id="fnums" aria-live="polite"></div>
+</div>
+<div><p class="small soft">Net debt / EBITDA across 10,000 simulated plans. Bands hold the middle 50% and 90%.</p><svg id="fan" height="380" role="img" aria-label="Simulated range of net debt to EBITDA by fiscal year against the 1.25 limit"></svg></div>
+</div></header>
+
+<main>
+<section class="band" id="projects"><div class="in">
+<h2>Which projects are worth funding</h2>
+<p>Twenty hypothetical projects compete for one budget. An optimiser finds more value than any simple ranking. Move the cost of capital to value the same choices again.</p>
+<style>.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px 48px;align-items:start}.stackg{display:grid;gap:20px}@media(min-width:861px){.two>.stackg{position:sticky;top:24px}}@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}</style>
+<div class="two">
+<div class="stackg">
+<label for="wacc">Cost of capital<input type="range" id="wacc" min="-2" max="3" step="0.25" value="0"></label>
+<div class="nums" id="pnums" aria-live="polite"></div>
+<div class="stackg" id="methods" style="gap:10px"></div>
+<p class="small soft">Net present value, $ million, for the projects each method picks at the base rate of 8.32%.</p>
+</div>
+<div><table><thead><tr><th>Project</th><th class="opt">Type</th><th class="r">Invest, $m</th><th class="r">NPV, $m</th><th class="r">Start</th></tr></thead><tbody id="plist"></tbody></table></div>
+</div></div></section>
+
+<section class="band" id="stress" style="background:var(--field)"><div class="in">
+<h2>What a bad year does to the balance sheet</h2>
+<p>Two cases replay P&amp;G’s own history, one is a hypothetical price war, and the last combines all three. Choose a response:</p>
+<div class="seg" id="resp" role="group" aria-label="Response"></div>
+<div class="stackg" id="sbars" style="gap:12px"></div>
+<p class="small soft">Highest net debt / EBITDA from FY2027 to FY2031, with the recommended projects. A pause runs from January 2027 to June 2028; about $2.5bn of FY2027 buybacks is assumed done before it. The line marks the 1.25x limit assumed in this study.</p>
+</div></section>
+
+<section class="band" id="growth"><div class="in">
+<h2>Where sales growth came from</h2>
+<div class="seg"><label for="yr">Fiscal year<select id="yr"></select></label><label for="sg">Segment<select id="sg"></select></label></div>
+<svg id="wf" height="340" role="img" aria-label="Change in net sales by driver"></svg>
+<p class="small soft">Change in net sales on the year before, $ million, from P&amp;G’s quarterly releases.</p>
+</div></section>
+
+<section class="band" id="signals" style="background:var(--field)"><div class="in">
+<h2>Four signals that would change the advice</h2>
+<table><thead><tr><th style="width:44%">If this happens</th><th>Then do this</th></tr></thead><tbody id="sig"></tbody></table>
+</div></section>
+</main>
+
+<footer class="band"><div class="in">
+<h2>What to trust, and what not to</h2>
+<p><b>From filings:</b> all results to FY2026 and the first quarter of FY2027. Fiscal years end on 30 June.</p>
+<p><b>Assumptions:</b> the projects are hypothetical, sized from published segment figures, and say nothing about P&amp;G’s real pipeline. The 1.25x limit is this study’s, not P&amp;G’s policy. EBITDA is pre-tax income plus net interest plus depreciation and amortisation.</p>
+<p>By Cesar A. Gonzalez, <a href="https://cesarglez.com">cesarglez.com</a>. Code, tests and Power BI report: <a href="https://github.com/Rasec01/strategic-capital-allocation">github.com/Rasec01/strategic-capital-allocation</a>. Independent work, not affiliated with P&amp;G and not investment advice.</p>
+</div></footer>
+
+<script>
+{
+const D=__DATA__;
+const $=i=>document.getElementById(i),n0=x=>(x<0?'−':'')+Math.abs(Math.round(x)).toLocaleString('en-US'),sg=x=>(x>0?'+':'')+n0(x);
+const el=(t,a,s)=>`<${t} ${Object.entries(a).map(([k,v])=>`${k}="${v}"`).join(' ')}>${s??''}</${t}>`;
+const S={fund:1,resp:0,method:0};
+const seg=(id,names,key,draw)=>{$(id).innerHTML=names.map((x,i)=>`<button type="button" aria-pressed="${i===S[key]}">${x}</button>`).join('');
+  [...$(id).children].forEach((b,i)=>b.onclick=()=>{S[key]=i;[...$(id).children].forEach((c,j)=>c.setAttribute('aria-pressed',j===i));draw()})};
+
+function fan(){
+  const f=D.fan[S.fund],s=$('fan'),W=s.clientWidth,H=380,L=44,R=62,T=14,B=30,lo=.4,hi=1.8;
+  const x=i=>L+(W-L-R)*i/(f.length-1),y=v=>T+(H-T-B)*(hi-v)/(hi-lo),line=k=>f.map((r,i)=>`${i?'L':'M'}${x(i)} ${y(r[k])}`).join('');
+  const area=(a,b)=>line(b)+f.map((r,i)=>i).reverse().map(i=>`L${x(i)} ${y(f[i][a])}`).join('')+'Z';
+  let o='';for(const v of[.5,.75,1,1.5,1.75])o+=el('line',{x1:L,x2:W-R,y1:y(v),y2:y(v),stroke:'var(--line)'})+el('text',{x:L-8,y:y(v)+4,'text-anchor':'end'},v+'x');
+  o+=el('path',{d:area('p5','p95'),fill:'var(--blue)',opacity:.22})+el('path',{d:area('p25','p75'),fill:'var(--blue)',opacity:.4})+el('path',{d:line('p50'),fill:'none',stroke:'#fff','stroke-width':3});
+  o+=el('line',{x1:L,x2:W-R,y1:y(1.25),y2:y(1.25),stroke:'var(--risk)','stroke-width':2,'stroke-dasharray':'7 5'})+el('text',{x:W-R+8,y:y(1.25)+4,style:'fill:var(--risk);font-weight:600'},'Limit');
+  const e=f.at(-1),my=y(e.p50);o+=el('text',{x:W-R+8,y:Math.abs(my-y(1.25))<16?my+16:my+4,class:'v'},'Median');
+  f.forEach((r,i)=>o+=el('text',{x:x(i),y:H-8,'text-anchor':i?i===f.length-1?'end':'middle':'start'},'FY'+(W<520?r.fy-2000:r.fy))+el('rect',{x:x(i)-(W-L-R)/10,y:T,width:(W-L-R)/5,height:H-T-B,fill:'transparent'},`<title>FY${r.fy}: median ${r.p50.toFixed(2)}x, middle 90% from ${r.p5.toFixed(2)}x to ${r.p95.toFixed(2)}x</title>`));
+  s.innerHTML=o;
+  $('fnums').innerHTML=`<div><b>${Math.round(100*f[0].over)}%</b><span>chance above the limit in FY2027</span></div><div><b>${Math.round(100*Math.max(...f.map(r=>r.over)))}%</b><span>in the worst year</span></div><div><b>$${e.eps.toFixed(2)}</b><span>median EPS in FY2031</span></div>`;
+}
+const npv=(p,r)=>p.cf.reduce((a,c,i)=>a+(c+p.tail[i]/(r-D.g))/(1+r)**i,0);
+function projects(){
+  const r=D.wacc+ +$('wacc').value/100,v=Object.fromEntries(D.projects.map(p=>[p.id,npv(p,r)]));
+  const tot=D.methods.map(m=>m.starts.reduce((a,[i,y])=>a+v[i]/(1+r)**(y-2027),0)),mx=Math.max(1,...tot.map(Math.abs)),st=Object.fromEntries(D.methods[0].starts);
+  $('wacc').setAttribute('aria-valuetext',(100*r).toFixed(2)+'%');
+  $('pnums').innerHTML=`<div><b>${(100*r).toFixed(2)}%</b><span>cost of capital</span></div><div><b>$${n0(tot[0])}m</b><span>value of the optimiser’s 17 projects</span></div>`;
+  $('methods').innerHTML=D.methods.map((m,i)=>`<div class="row"><span>${m.name}</span><span class="bar"><i style="width:${Math.max(0,tot[i])/mx*72}%;background:var(${i?'--grey':'--blue'})"></i>${n0(tot[i])}</span></div>`).join('');
+  $('plist').innerHTML=[...D.projects].sort((a,b)=>v[b.id]-v[a.id]).map(p=>`<tr${st[p.id]?'':' class="soft"'}><td>${p.name}</td><td class="opt">${p.type}</td><td class="r">${n0(p.inv)}</td><td class="r"${v[p.id]<0?' style="color:var(--risk);font-weight:600"':''}>${n0(v[p.id])}</td><td class="r">${st[p.id]?'FY'+st[p.id]:'No'}</td></tr>`).join('');
+}
+function stress(){
+  const mx=2.6;$('sbars').innerHTML=D.stress.map(c=>{const v=c.lev[S.resp],bad=v>D.limit;
+    return `<div class="row"><span>${c.name}</span><span style="display:grid;grid-template-columns:minmax(0,1fr) 52px;align-items:center;gap:10px"><span class="bar" style="position:relative"><i style="width:${v/mx*100}%;background:var(${bad?'--risk':'--blue'})"></i><u style="position:absolute;left:${D.limit/mx*100}%;top:-6px;bottom:-6px;border-left:2px dashed var(--ink)"></u></span><b class="r">${v.toFixed(2)}x</b></span></div>`}).join('');
+}
+function bridge(){
+  const s=$('wf'),W=s.clientWidth,H=340,T=30,B=54,k=$('sg').value,y0=+$('yr').value,rows=D.bridge.filter(r=>r[0]===y0&&(k==='Group'||r[1]===k));
+  const v=D.drivers.map((d,i)=>rows.reduce((a,r)=>a+r[2][i],0)),pts=[];let c=0;D.drivers.forEach((d,i)=>{if(Math.abs(v[i])>=.5)pts.push([d,c,c+=v[i],v[i]])});pts.push(['Total',0,c,c]);
+  const lo=Math.min(0,...pts.flatMap(p=>[p[1],p[2]])),hi=Math.max(0,...pts.flatMap(p=>[p[1],p[2]])),y=t=>T+(H-T-B)*(hi-t)/((hi-lo)||1),w=W/pts.length;
+  s.innerHTML=el('line',{x1:0,x2:W,y1:y(0),y2:y(0),stroke:'var(--line)'})+pts.map((p,i)=>{const a=y(Math.max(p[1],p[2])),b=y(Math.min(p[1],p[2])),t=i===pts.length-1,X=w*i+w/2;
+    return el('rect',{x:w*i+w*.16,width:w*.68,y:a,height:Math.max(2,b-a),rx:2,fill:`var(${t?'--grey':p[3]<0?'--risk':'--blue'})`},`<title>${p[0]}: ${sg(p[3])}</title>`)+el('text',{x:X,y:a-7,'text-anchor':'middle',class:'v'},sg(p[3]))+(W<560&&{Currency:'FX',Corporate:'Corp.',Rounding:'Round.','Deals, other':'Deals'}[p[0]]||p[0]).split(' ').map((q,j)=>el('text',{x:X,y:H-30+j*15,'text-anchor':'middle',style:W<560?'font-size:11px':''},q)).join('')}).join('');
+}
+$('yr').innerHTML=[...new Set(D.bridge.map(r=>r[0]))].sort((a,b)=>b-a).map(y=>`<option value="${y}">FY${y}</option>`).join('');
+$('sg').innerHTML=['Group',...new Set(D.bridge.map(r=>r[1]))].map(x=>`<option value="${x.replace('&','&amp;')}">${x.replace('&','&amp;')}</option>`).join('');
+$('sig').innerHTML=D.signals.map(r=>`<tr><td>${r[0]}</td><td><b>${r[1]}</b></td></tr>`).join('');
+seg('fund',['No new projects','New debt','Lower buybacks'],'fund',fan);seg('resp',['Carry on','Pause buybacks from January','Pause and stop later projects'],'resp',stress);
+$('wacc').oninput=projects;$('yr').onchange=$('sg').onchange=bridge;
+projects();stress();
+const ro=new ResizeObserver(()=>{fan();bridge()});ro.observe($('fan'));ro.observe($('wf'));
+}
+</script>
+</body>
+</html>

@@ -17,6 +17,7 @@ CAPEX_PCT = [5.0, 4.5, 4.5, 4.5, 4.5]  # FY2027 = midpoint of 4.5–5.5% guidanc
 SHARE_PRICE = 173.94  # close of 22 December 2026 (pginvestor.com)
 DIVIDEND_GROWTH = 5.0  # % a year (assumption)
 BUYBACKS = 5000.0  # $m a year; FY2027 guidance "approximately $5 billion", held flat (assumption after FY2027)
+BUYBACKS_DONE = 2500.0  # $m bought back by December 2026: $1,250m in the first quarter (10-Q), the second assumed at the same pace
 THORNE_PRICE = 3900.0  # $m, all-cash, closed 1 October 2026 (10-Q for the quarter ended 30 September 2026, Note 8)
 
 

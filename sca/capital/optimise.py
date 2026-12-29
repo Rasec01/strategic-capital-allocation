@@ -75,7 +75,8 @@ def feasible(projects: list[Project], starts: dict[str, int], b: Budget, complet
 
 
 def optimise(projects: list[Project], npvs: np.ndarray, wacc: float, b: Budget, scen: np.ndarray | None = None,
-             floor: float | None = None, maximise_downside: bool = False, alpha: float = 0.10, extra_pool: float = 0.0) -> Portfolio:
+             floor: float | None = None, maximise_downside: bool = False, alpha: float = 0.10, extra_pool: float = 0.0,
+             not_before: dict[str, int] | None = None, fixed: dict[str, int] | None = None) -> Portfolio:
     n, T = len(projects), len(START_YEARS)
     nx = n * T
     X = lambda i, t: i * T + t
@@ -129,6 +130,12 @@ def optimise(projects: list[Project], npvs: np.ndarray, wacc: float, b: Budget, 
     for i in range(n):
         value[X(i, 0):X(i, 0) + T] = npvs[i] * disc
     lb, ub, integ = np.zeros(nv), np.ones(nv), np.ones(nv)
+    for i, p in enumerate(projects):
+        for t, s in enumerate(START_YEARS):
+            if s < (not_before or {}).get(p.id, 0):
+                ub[X(i, t)] = 0
+            if (fixed or {}).get(p.id) == s:
+                lb[X(i, t)] = 1
     if risk:
         lb[nx], ub[nx], integ[nx:] = -np.inf, np.inf, 0
         ub[nx + 1:] = np.inf
